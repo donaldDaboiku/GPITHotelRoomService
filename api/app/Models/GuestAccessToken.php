@@ -13,7 +13,7 @@ class GuestAccessToken extends Model
 {
     use BelongsToHotel;
 
-    protected $fillable = ['hotel_id', 'room_id', 'token_hash', 'expires_at', 'last_seen_at', 'revoked_at'];
+    protected $fillable = ['hotel_id', 'room_id', 'stay_id', 'occupant_id', 'token_hash', 'expires_at', 'last_seen_at', 'revoked_at'];
 
     protected $hidden = ['token_hash'];
 
@@ -29,6 +29,16 @@ class GuestAccessToken extends Model
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
+    }
+
+    public function stay(): BelongsTo
+    {
+        return $this->belongsTo(HotelStay::class, 'stay_id');
+    }
+
+    public function occupant(): BelongsTo
+    {
+        return $this->belongsTo(StayOccupant::class, 'occupant_id');
     }
 
     public function requests(): HasMany

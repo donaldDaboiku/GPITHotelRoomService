@@ -23,6 +23,7 @@ class HotelSetting extends Model
         'feedback_revisions',
         'guest_messages_enabled',
         'block_outside_hours',
+        'allow_overlapping_stays',
         'service_hours',
         'notification_preferences',
     ];
@@ -36,6 +37,7 @@ class HotelSetting extends Model
             'feedback_revisions' => 'boolean',
             'guest_messages_enabled' => 'boolean',
             'block_outside_hours' => 'boolean',
+            'allow_overlapping_stays' => 'boolean',
             'service_hours' => 'array',
             'notification_preferences' => 'array',
         ];

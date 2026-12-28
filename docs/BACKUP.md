@@ -19,6 +19,8 @@ mysqldump --host=127.0.0.1 --port=3306 --user=git --single-transaction --routine
 
 Use the production host, port, and user in place of the local values. Store the dump off the application server. Pass the password with a defaults file or `MYSQL_PWD` in the operator environment. Do not put the password on a shared command line.
 
+If the database user cannot run `FLUSH TABLES`, `mysqldump` fails. Use a user that has that privilege, or export through the application connection before a schema change. Keep the dump outside git.
+
 ## Restore
 
 Stop the API so requests are not written during the restore.

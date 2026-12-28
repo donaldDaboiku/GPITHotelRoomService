@@ -27,6 +27,15 @@ class StaffDashboardController extends Controller
             RequestStatus::Rejected->value,
         ];
         $base = Access::scopeVisible(HotelRequest::query(), $user);
+        $overdueRows = (clone $base)
+            ->whereNotIn('status', $terminal)
+            ->whereNotNull('due_at')
+            ->where('due_at', '<', now())
+            ->limit(20)
+            ->get();
+        foreach ($overdueRows as $row) {
+            \App\Services\NotificationDispatcher::overdue($row);
+        }
 
         return response()->json([
             'data' => [

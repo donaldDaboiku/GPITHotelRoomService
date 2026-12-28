@@ -15,6 +15,7 @@ import { LandingPage } from './pages/LandingPage'
 import { PlatformPage } from './platform/PlatformPage'
 import { DashboardPage } from './staff/DashboardPage'
 import { LoginPage } from './staff/LoginPage'
+import { ReceptionPage } from './staff/ReceptionPage'
 import { RequestDetailPage as StaffRequestPage } from './staff/RequestDetailPage'
 import { RequestListPage } from './staff/RequestListPage'
 import { StaffLayout } from './staff/StaffLayout'
@@ -35,6 +36,7 @@ export default function App() {
         </Route>
         <Route element={<StaffLayout />}>
           <Route path="/staff" element={<DashboardPage />} />
+          <Route path="/staff/reception" element={<ReceptionPage />} />
           <Route path="/staff/requests" element={<RequestListPage />} />
           <Route path="/staff/requests/:id" element={<StaffRequestPage />} />
           <Route path="/admin" element={<AdminLayout />}>

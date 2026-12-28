@@ -2,7 +2,7 @@
 
 GIT Hotel Room Service is the guest room-service application. Product screens also use the name GPIT Guest Services.
 
-Guest room service for hotels, built by GreenPasture Integrated Tech System. Guests open a room QR link. Staff process requests in a browser. No guest account and no installed app.
+Guest room service for hotels, built by GreenPasture Integrated Tech System. Scanning a room QR identifies the room. Reception check-in and an activation code authorize the guest. Checkout ends access. Staff process requests in a browser. No guest account and no installed app.
 
 ## Layout
 

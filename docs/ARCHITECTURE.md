@@ -41,9 +41,10 @@ In-app notifications are written when a request is created, assigned, escalated,
 ## Authentication
 
 - Staff and administrators: `Authorization: Bearer` Sanctum personal access tokens, 12-hour expiry.
-- Guests: `X-Guest-Token`, random 32-byte token, stored only as a SHA-256 hash, scoped to one hotel room.
-- Guest request URLs use a human reference (`RS-XXXXXXXX`), not a numeric id. Possession of a reference without the guest token is not access.
-- CSRF applies to cookie session routes. The API uses bearer and guest tokens, not cookies, so CSRF is not the control on `/api/*`.
+- Guests: after reception check-in and activation, an HttpOnly `git_guest` cookie holds a random 32-byte token. Only the SHA-256 hash is stored. The session is bound to hotel, room, stay, and occupant.
+- Guest request URLs use a human reference (`RS-XXXXXXXX`), not a numeric id. Possession of a reference without the guest session is not access. One occupant cannot read another occupant's requests.
+- Staff still use Sanctum bearer tokens in `localStorage` with a 12-hour expiry. Guest sessions no longer use `localStorage`.
+- Guest cookies use `SameSite=Lax`. CORS allows credentials only for the configured origins.
 
 ## Local data
 

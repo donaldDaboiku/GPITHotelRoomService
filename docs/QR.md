@@ -1,6 +1,6 @@
 # Room QR codes
 
-GPIT Guest Services uses one QR system. A room QR is a permanent public identifier. A guest session is a temporary token created after a valid scan.
+GPIT Guest Services uses one QR system. A room QR identifies the hotel and room. It does not authorize guest services.
 
 ## Architecture
 
@@ -8,8 +8,9 @@ GPIT Guest Services uses one QR system. A room QR is a permanent public identifi
 2. The API stores the room and issues one active QR token in the same request. The public code is 48 hexadecimal characters from `random_bytes(24)`.
 3. The QR image encodes `{FRONTEND_URL}/h/{hotelPublicCode}/r/{roomPublicCode}`.
 4. The guest browser posts those two public codes to `POST /api/v1/guest/sessions`.
-5. The API checks the hotel, room, and QR, then returns an opaque guest token. Only the SHA-256 hash is stored.
-6. Later guest calls send `X-Guest-Token`. The API rejects missing, expired, or revoked sessions.
+5. The API checks the hotel, room, and QR, then shows the branded activation screen. No guest session is created yet.
+6. Reception checks the guest in and issues a one-time activation code. The guest enters that code at `POST /api/v1/guest/activate`.
+7. Later guest calls use the HttpOnly `git_guest` cookie. Checkout, QR reissue, and stay expiry revoke the session.
 
 The guest URL is the existing `/h/{hotel}/r/{code}` route. There is no second `/q/` entry route.
 

@@ -123,6 +123,8 @@ final class RequestPresenter
             'totals' => self::totals($request),
             'payment_method' => $request->payment_method?->value,
             'payment_status' => $request->payment_status->value,
+            'paid_minor' => app(\App\Services\PaymentLedger::class)->paid($request),
+            'outstanding_minor' => app(\App\Services\PaymentLedger::class)->outstanding($request),
             'submitted_at' => $request->submitted_at?->toIso8601String(),
             'acknowledged_at' => $request->acknowledged_at?->toIso8601String(),
             'completed_at' => $request->completed_at?->toIso8601String(),

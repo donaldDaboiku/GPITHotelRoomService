@@ -18,6 +18,6 @@ describe('GuestAccessNotice', () => {
   it('shows the expired session page', () => {
     render(<GuestAccessNotice kind="expired" />)
     expect(screen.getByRole('heading', { name: 'Your guest session has ended' })).toBeTruthy()
-    expect(screen.getByText(/Scan the QR code in your room again/)).toBeTruthy()
+    expect(screen.getByText(/activation code from reception/)).toBeTruthy()
   })
 })

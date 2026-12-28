@@ -61,6 +61,7 @@ php artisan key:generate
 | `CACHE_STORE` | `file` |
 | `SESSION_DRIVER` | `file` |
 | `QUEUE_CONNECTION` | `sync` |
+| `TRUSTED_PROXIES` | leave empty unless Namecheap support confirms the proxy addresses |
 
 Do not use the local password `git_local_dev`. Do not commit `.env`.
 

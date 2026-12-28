@@ -22,7 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'hotel.staff' => EnsureHotelStaff::class,
             'role' => EnsureRole::class,
         ]);
-        $middleware->trustProxies(at: '*');
+        $trusted = env('TRUSTED_PROXIES');
+        if (is_string($trusted) && $trusted !== '') {
+            $middleware->trustProxies(at: $trusted === '*' ? '*' : array_values(array_filter(array_map(trim(...), explode(',', $trusted)))));
+        }
         $middleware->api(prepend: [
             SecurityHeaders::class,
         ]);

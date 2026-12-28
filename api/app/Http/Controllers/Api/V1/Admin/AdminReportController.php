@@ -41,13 +41,14 @@ class AdminReportController extends Controller
                 'reference', 'room', 'type', 'status', 'priority', 'submitted_at', 'acknowledged_at', 'completed_at',
                 'currency', 'order_value_minor', 'payment_status', 'payment_received_minor', 'refund_minor', 'rating',
             ]);
+            $ledger = app(\App\Services\PaymentLedger::class);
             HotelRequest::query()
                 ->with(['room', 'feedback'])
                 ->where('hotel_id', $hotel->id)
                 ->whereBetween('submitted_at', [$start, $end])
                 ->orderBy('submitted_at')
                 ->orderBy('id')
-                ->chunk(200, function ($rows) use ($out) {
+                ->chunk(200, function ($rows) use ($out, $ledger) {
                     foreach ($rows as $row) {
                         $value = (int) $row->total_minor;
                         fputcsv($out, [
@@ -62,8 +63,8 @@ class AdminReportController extends Controller
                             $row->currency,
                             $value,
                             $row->payment_status->value,
-                            $row->payment_status->value === 'paid' ? $value : 0,
-                            $row->payment_status->value === 'refunded' ? $value : 0,
+                            $ledger->paid($row),
+                            (int) $row->refunds()->sum('amount_minor'),
                             $row->feedback?->rating,
                         ]);
                     }

@@ -74,6 +74,51 @@ final class NotificationDispatcher
         );
     }
 
+    public static function overdue(HotelRequest $request): void
+    {
+        $request->loadMissing('room');
+        $exists = AppNotification::query()
+            ->where('request_id', $request->id)
+            ->where('title', 'Request overdue')
+            ->exists();
+        if ($exists) {
+            return;
+        }
+        $users = User::query()
+            ->where('hotel_id', $request->hotel_id)
+            ->where('status', UserStatus::Active->value)
+            ->whereIn('role', [UserRole::HotelAdmin->value, UserRole::Receptionist->value])
+            ->get();
+        self::store(
+            $users,
+            $request,
+            'Request overdue',
+            $request->reference.' for room '.$request->room->number.' is past its response target.',
+        );
+    }
+
+    public static function stayCheckedOut(\App\Models\HotelStay $stay): void
+    {
+        $stay->loadMissing('room');
+        $users = User::query()
+            ->where('hotel_id', $stay->hotel_id)
+            ->where('status', UserStatus::Active->value)
+            ->whereIn('role', [UserRole::HotelAdmin->value, UserRole::Receptionist->value])
+            ->get();
+
+        foreach ($users as $user) {
+            AppNotification::query()->create([
+                'hotel_id' => $stay->hotel_id,
+                'user_id' => $user->id,
+                'request_id' => null,
+                'channel' => 'in_app',
+                'title' => 'Guest checkout',
+                'body' => 'Stay '.$stay->stay_reference.' for room '.$stay->room->number.' was checked out.',
+                'delivery_status' => 'stored',
+            ]);
+        }
+    }
+
     public static function closed(HotelRequest $request, RequestStatus $status): void
     {
         if (! $status->isDone()) {

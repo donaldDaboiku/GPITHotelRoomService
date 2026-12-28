@@ -66,7 +66,8 @@ Open http://localhost:5173. Vite proxies `/api` and `/storage` to the Laravel se
 | `DB_*` | MySQL connection. Tests use `git_hotel_test` from `phpunit.xml`. |
 | `FRONTEND_URL` | Origin encoded in room QR codes. |
 | `CORS_ALLOWED_ORIGINS` | Browser origins allowed to call the API. |
-| `GUEST_SESSION_DAYS` | Lifetime of a guest room session. |
+| `GUEST_SESSION_DAYS` | Maximum lifetime of a guest session. Checkout or stay expiry ends it sooner. |
+| `TRUSTED_PROXIES` | Comma-separated proxy addresses. Leave empty unless the host is behind a known proxy. |
 | `SEED_PASSWORD` | Password for demo accounts. Required only by the seeder. |
 
 `APP_DEBUG` must be `false` in production.
@@ -82,7 +83,8 @@ cd web && npm test && npx tsc -b
 
 - Guest page says the QR is not valid: the hotel or room public code is unknown, or `FRONTEND_URL` does not match the site you opened.
 - Guest page says the QR is no longer active: the token was revoked or reissued, or the room or hotel is inactive.
-- Guest page asks to scan again: the guest session expired or staff ended sessions for that room.
+- Guest page asks to scan again: the guest session expired, the stay was checked out, or staff ended sessions for that room.
+- Guest page asks for an activation code: reception must check the guest in first. Scanning the QR only identifies the room.
 - Staff sign-in says the hotel is not active: a platform administrator suspended it.
 - Images 404: run `php artisan storage:link`.
 - MySQL access denied: confirm `DB_PORT=3306`, the `git` user exists, and the password matches `.env`.

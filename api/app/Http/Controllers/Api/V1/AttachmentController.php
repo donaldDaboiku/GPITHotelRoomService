@@ -18,7 +18,10 @@ class AttachmentController extends Controller
         $token = $request->attributes->get('guestToken');
         $file = Attachment::query()->whereKey($attachment)->where('hotel_id', $token->hotel_id)->first();
         abort_if($file === null, 404);
-        abort_unless((int) $file->request()->value('guest_access_token_id') === (int) $token->id, 404);
+        $owned = $token->occupant_id
+            ? (int) $file->request()->value('occupant_id') === (int) $token->occupant_id
+            : (int) $file->request()->value('guest_access_token_id') === (int) $token->id;
+        abort_unless($owned, 404);
 
         return $this->download($file);
     }

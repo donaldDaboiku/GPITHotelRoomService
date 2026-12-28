@@ -51,7 +51,7 @@ class QrLifecycleTest extends TestCase
         $this->postJson('/api/v1/guest/sessions', [
             'hotel_code' => $world->hotel->public_code,
             'room_code' => $world->roomCode,
-        ])->assertCreated()->assertJsonPath('data.room.number', '101');
+        ])->assertOk()->assertJsonPath('data.room.number', '101')->assertJsonPath('data.requires_activation', true)->assertJsonMissingPath('data.token');
 
         $this->postJson('/api/v1/guest/sessions', [
             'hotel_code' => $world->hotel->public_code,
@@ -124,10 +124,7 @@ class QrLifecycleTest extends TestCase
             'quantity' => 1,
         ])->assertCreated()->json('data.reference');
 
-        $second = $this->postJson('/api/v1/guest/sessions', [
-            'hotel_code' => $world->hotel->public_code,
-            'room_code' => $otherCode,
-        ])->assertCreated()->json('data.token');
+        $second = \Tests\Support\GuestAccess::token($this, $world, $otherCode, $otherRoom->id);
 
         $this->withHeader('X-Guest-Token', $second)->getJson('/api/v1/guest/requests/'.$reference)->assertNotFound();
         $this->withHeader('X-Guest-Token', $first)->getJson('/api/v1/guest/requests/'.$reference)->assertOk();
@@ -172,7 +169,7 @@ class QrLifecycleTest extends TestCase
         $this->postJson('/api/v1/guest/sessions', [
             'hotel_code' => $world->hotel->public_code,
             'room_code' => $newCode,
-        ])->assertCreated();
+        ])->assertOk()->assertJsonPath('data.requires_activation', true);
 
         $this->assertSame(1, RoomQrToken::query()->where('room_id', $world->room->id)->where('status', QrTokenStatus::Active)->count());
         $this->assertGreaterThan(1, RoomQrToken::query()->where('room_id', $world->room->id)->count());
@@ -247,10 +244,7 @@ class QrLifecycleTest extends TestCase
         $this->withToken($admin)->get('/api/v1/admin/rooms/'.$roomId.'/qr-code.png')->assertOk();
         $this->withToken($admin)->get('/api/v1/admin/rooms/'.$roomId.'/qr-code.svg')->assertOk();
 
-        $guest = $this->postJson('/api/v1/guest/sessions', [
-            'hotel_code' => $world->hotel->public_code,
-            'room_code' => $code,
-        ])->assertCreated()->json('data.token');
+        $guest = \Tests\Support\GuestAccess::token($this, $world, $code, (int) $roomId);
 
         $this->withHeader('X-Guest-Token', $guest)->getJson('/api/v1/guest/context')
             ->assertOk()
@@ -291,9 +285,6 @@ class QrLifecycleTest extends TestCase
 
     private function guest(Scenario $world): string
     {
-        return $this->postJson('/api/v1/guest/sessions', [
-            'hotel_code' => $world->hotel->public_code,
-            'room_code' => $world->roomCode,
-        ])->assertCreated()->json('data.token');
+        return \Tests\Support\GuestAccess::token($this, $world);
     }
 }

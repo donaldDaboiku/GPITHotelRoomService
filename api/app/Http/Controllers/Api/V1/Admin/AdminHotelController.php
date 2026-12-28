@@ -73,6 +73,7 @@ class AdminHotelController extends Controller
             'feedback_revisions' => ['required', 'boolean'],
             'guest_messages_enabled' => ['required', 'boolean'],
             'block_outside_hours' => ['required', 'boolean'],
+            'allow_overlapping_stays' => ['nullable', 'boolean'],
             'service_hours' => ['required', 'array'],
             'notification_preferences' => ['required', 'array'],
             'targets' => ['required', 'array', 'size:3'],
@@ -107,6 +108,7 @@ class AdminHotelController extends Controller
                 'feedback_revisions' => $data['feedback_revisions'],
                 'guest_messages_enabled' => $data['guest_messages_enabled'],
                 'block_outside_hours' => $data['block_outside_hours'],
+                'allow_overlapping_stays' => (bool) ($data['allow_overlapping_stays'] ?? false),
                 'service_hours' => $data['service_hours'],
                 'notification_preferences' => $prefs = $data['notification_preferences'],
             ])->save();
@@ -151,6 +153,7 @@ class AdminHotelController extends Controller
             'feedback_revisions' => (bool) $settings->feedback_revisions,
             'guest_messages_enabled' => (bool) $settings->guest_messages_enabled,
             'block_outside_hours' => (bool) $settings->block_outside_hours,
+            'allow_overlapping_stays' => (bool) $settings->allow_overlapping_stays,
             'service_hours' => $settings->service_hours ?: ServiceHours::defaults(),
             'notification_preferences' => $settings->notification_preferences ?: ServiceHours::defaultNotifications(),
             'notification_note' => 'In-app notices are stored for staff. Email, SMS, and WhatsApp are preferences only and are not marked as sent.',

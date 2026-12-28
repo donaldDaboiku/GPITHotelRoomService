@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\Platform\PlatformHotelController;
 use App\Http\Controllers\Api\V1\Staff\StaffAuthController;
 use App\Http\Controllers\Api\V1\Staff\StaffDashboardController;
 use App\Http\Controllers\Api\V1\Staff\StaffRequestController;
+use App\Http\Controllers\Api\V1\Staff\StaffStayController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -21,6 +22,7 @@ Route::prefix('v1')->group(function () {
 
     Route::prefix('guest')->middleware('throttle:guest-session')->group(function () {
         Route::post('sessions', [GuestSessionController::class, 'store']);
+        Route::post('activate', [GuestSessionController::class, 'activate'])->middleware('throttle:guest-activate');
     });
 
     Route::prefix('guest')->middleware(['guest.session', 'throttle:guest-read'])->group(function () {
@@ -59,8 +61,22 @@ Route::prefix('v1')->group(function () {
             Route::patch('requests/{id}/priority', [StaffRequestController::class, 'priority']);
             Route::post('requests/{id}/escalate', [StaffRequestController::class, 'escalate']);
             Route::post('requests/{id}/payment', [StaffRequestController::class, 'payment']);
+            Route::post('requests/{id}/refund', [StaffRequestController::class, 'refund']);
             Route::post('requests/{id}/items/{item}/unavailable', [StaffRequestController::class, 'unavailable']);
             Route::get('attachments/{attachment}', [AttachmentController::class, 'staff']);
+        });
+
+        Route::middleware(['auth:sanctum', 'hotel.staff', 'role:hotel_admin,receptionist'])->group(function () {
+            Route::get('stays', [StaffStayController::class, 'index']);
+            Route::get('stays/history', [StaffStayController::class, 'history']);
+            Route::post('stays', [StaffStayController::class, 'store']);
+            Route::get('stays/{stay}', [StaffStayController::class, 'show']);
+            Route::post('stays/{stay}/occupants', [StaffStayController::class, 'addOccupant']);
+            Route::post('stays/{stay}/extend', [StaffStayController::class, 'extend']);
+            Route::post('stays/{stay}/checkout', [StaffStayController::class, 'checkout']);
+            Route::post('occupants/{occupant}/checkout', [StaffStayController::class, 'checkoutOccupant']);
+            Route::post('occupants/{occupant}/reissue', [StaffStayController::class, 'reissue']);
+            Route::post('access-codes/{code}/revoke', [StaffStayController::class, 'revokeCode']);
         });
     });
 

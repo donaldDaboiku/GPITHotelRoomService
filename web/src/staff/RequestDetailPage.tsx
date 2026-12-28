@@ -33,6 +33,8 @@ type Detail = {
   totals: { total_display: string; subtotal_display: string; service_charge_display: string; tax_display: string; currency: string }
   payment_method: string | null
   payment_status: string
+  paid_minor: number
+  outstanding_minor: number
   submitted_at: string
   completed_at: string | null
   due_at: string | null
@@ -59,7 +61,9 @@ export function RequestDetailPage() {
   const [departmentId, setDepartmentId] = useState('')
   const [userId, setUserId] = useState('')
   const [priority, setPriority] = useState('normal')
-  const [payment, setPayment] = useState('unpaid')
+  const [method, setMethod] = useState('cash')
+  const [amount, setAmount] = useState('')
+  const [payRef, setPayRef] = useState('')
   const [panel, setPanel] = useState<'assign' | 'priority' | 'payment' | 'history' | null>(null)
 
   function load() {
@@ -67,7 +71,7 @@ export function RequestDetailPage() {
       .then((body) => {
         setRow(body.data)
         setPriority(body.data.priority)
-        setPayment(body.data.payment_status)
+        setAmount(String(body.data.outstanding_minor || ''))
         if (body.data.department) setDepartmentId(String(body.data.department.id))
       })
       .catch(setError)
@@ -139,7 +143,7 @@ export function RequestDetailPage() {
         <p>Service charge {row.totals.service_charge_display}</p>
         <p>Tax {row.totals.tax_display}</p>
         <p><strong>Order value {row.totals.total_display}</strong></p>
-        <p>{paymentLabel(row.payment_method)} · recorded as {row.payment_status}. Unpaid is not collected revenue.</p>
+        <p>{paymentLabel(row.payment_method)} · recorded as {row.payment_status}. Paid {formatMinor(row.paid_minor, row.totals.currency)} · outstanding {formatMinor(row.outstanding_minor, row.totals.currency)}. Unpaid is not collected revenue.</p>
       </section>
       <section className="card">
         <h2>Update</h2>
@@ -191,14 +195,19 @@ export function RequestDetailPage() {
       ) : null}
       {panel === 'payment' && row.can_record_payment ? (
         <Modal title="Payment record" onClose={() => setPanel(null)}>
-          <div className="row">
-            <select value={payment} onChange={(event) => setPayment(event.target.value)}>
-              <option value="unpaid">Unpaid</option>
-              <option value="paid">Paid</option>
-              <option value="refunded">Refunded</option>
+          <p>Outstanding {formatMinor(row.outstanding_minor, row.totals.currency)}. A guest payment method is not a recorded payment.</p>
+          <label className="field"><span>Amount in kobo</span><input type="number" min={1} value={amount} onChange={(event) => setAmount(event.target.value)} /></label>
+          <label className="field"><span>Method</span>
+            <select value={method} onChange={(event) => setMethod(event.target.value)}>
+              <option value="cash">Cash</option>
+              <option value="pos">POS</option>
+              <option value="bank_transfer">Bank transfer</option>
+              <option value="pay_reception">Pay at reception</option>
             </select>
-            <button className="btn" type="button" onClick={() => void act(`/staff/requests/${row.id}/payment`, { payment_status: payment }).then((ok) => { if (ok) setPanel(null) })}>Record</button>
-          </div>
+          </label>
+          <label className="field"><span>Reference</span><input value={payRef} onChange={(event) => setPayRef(event.target.value)} /></label>
+          <button className="btn btn-primary" type="button" onClick={() => void act(`/staff/requests/${row.id}/payment`, { amount_minor: Number(amount), method, reference: payRef || null }).then((ok) => { if (ok) setPanel(null) })}>Record payment</button>
+          <button className="btn" type="button" onClick={() => { if (window.confirm('Record a refund for the paid amount?')) void act(`/staff/requests/${row.id}/refund`, { amount_minor: row.paid_minor, reference: payRef || null }).then((ok) => { if (ok) setPanel(null) }) }}>Refund paid amount</button>
         </Modal>
       ) : null}
       {panel === 'history' ? (

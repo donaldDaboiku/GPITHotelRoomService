@@ -26,6 +26,8 @@ class HotelRequest extends Model
         'room_id',
         'department_id',
         'guest_access_token_id',
+        'stay_id',
+        'occupant_id',
         'type',
         'reference',
         'status',
@@ -89,6 +91,26 @@ class HotelRequest extends Model
     public function guestAccessToken(): BelongsTo
     {
         return $this->belongsTo(GuestAccessToken::class);
+    }
+
+    public function stay(): BelongsTo
+    {
+        return $this->belongsTo(HotelStay::class, 'stay_id');
+    }
+
+    public function occupant(): BelongsTo
+    {
+        return $this->belongsTo(StayOccupant::class, 'occupant_id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'request_id');
+    }
+
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(Refund::class, 'request_id');
     }
 
     public function items(): HasMany

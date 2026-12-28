@@ -114,6 +114,9 @@ type Report = {
   overdue_rate: number
   overdue_count: number
   most_requested_services: { name: string; times: number }[]
+  popular_menu_items?: { name: string; times: number }[]
+  stays_checked_in?: number
+  cancelled_requests?: number
   food_order_value_minor: number
   food_payments_received_minor: number
   food_refunds_minor: number
@@ -204,6 +207,8 @@ export function ReportsPage() {
           <p>Unpaid, not revenue {formatMinor(report.food_unpaid_minor, report.currency)}</p>
           <p>Service fees recorded {formatMinor(report.service_fee_value_minor, report.currency)} · received {formatMinor(report.service_fees_received_minor, report.currency)}</p>
           <p>Satisfaction {report.guest_satisfaction.average_rating ?? '—'} from {report.guest_satisfaction.responses} responses</p>
+          <p>Stays checked in {report.stays_checked_in ?? 0} · cancelled requests {report.cancelled_requests ?? 0}</p>
+          {(report.popular_menu_items ?? []).map((row) => <p key={row.name}>Menu · {row.name} · {row.times}</p>)}
           <h3>Most requested services</h3>
           {report.most_requested_services.map((row) => <p key={row.name}>{row.name} · {row.times}</p>)}
         </Modal>

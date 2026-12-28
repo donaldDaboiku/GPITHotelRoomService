@@ -22,11 +22,14 @@ class GuestRequestController extends Controller
     {
         $token = $request->attributes->get('guestToken');
         $request->validate(['page' => ['nullable', 'integer', 'min:1']]);
-        $page = HotelRequest::query()
-            ->with(['room', 'items', 'statusHistories', 'notes', 'feedback', 'attachments', 'hotel.settings'])
-            ->where('guest_access_token_id', $token->id)
-            ->latest('submitted_at')
-            ->paginate(20);
+        $query = HotelRequest::query()
+            ->with(['room', 'items', 'statusHistories', 'notes', 'feedback', 'attachments', 'hotel.settings']);
+        if ($token->occupant_id) {
+            $query->where('occupant_id', $token->occupant_id);
+        } else {
+            $query->where('guest_access_token_id', $token->id);
+        }
+        $page = $query->latest('submitted_at')->paginate(20);
 
         return response()->json([
             'data' => $page->getCollection()->map(fn (HotelRequest $row) => RequestPresenter::guest($row))->values(),
@@ -134,10 +137,13 @@ class GuestRequestController extends Controller
     private function owned(Request $request, string $reference): HotelRequest
     {
         $token = $request->attributes->get('guestToken');
-        $row = HotelRequest::query()
-            ->where('guest_access_token_id', $token->id)
-            ->where('reference', strtoupper($reference))
-            ->first();
+        $query = HotelRequest::query()->where('reference', strtoupper($reference));
+        if ($token->occupant_id) {
+            $query->where('occupant_id', $token->occupant_id);
+        } else {
+            $query->where('guest_access_token_id', $token->id);
+        }
+        $row = $query->first();
         abort_if($row === null, 404);
 
         return $row;

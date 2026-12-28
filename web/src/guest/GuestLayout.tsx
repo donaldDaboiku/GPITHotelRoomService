@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom'
 import { ApiError, api } from '../api/client'
 import { t } from '../i18n/en'
@@ -33,61 +33,47 @@ export function useGuest(): GuestState {
   return value
 }
 
-function storageKey(hotel: string, room: string): string {
-  return `git.guest.${hotel}.${room}`
-}
-
 export function GuestLayout() {
   const { hotelCode = '', roomCode = '' } = useParams()
   const [state, setState] = useState<GuestState | null>(null)
+  const [place, setPlace] = useState<Place | null>(null)
   const [kind, setKind] = useState<GuestAccessKind | null>(null)
   const [loading, setLoading] = useState(true)
+  const [code, setCode] = useState('')
+  const [activating, setActivating] = useState(false)
+  const [activateError, setActivateError] = useState<string | null>(null)
   const sessionOpen = useRef(false)
 
   useEffect(() => {
     let cancelled = false
     sessionOpen.current = false
-    const key = storageKey(hotelCode, roomCode)
-
-    async function openSession() {
-      const created = await api<{ data: Place & { token: string } }>('/guest/sessions', {
-        method: 'POST',
-        body: JSON.stringify({ hotel_code: hotelCode, room_code: roomCode }),
-      })
-      localStorage.setItem(key, created.data.token)
-      if (!cancelled) {
-        sessionOpen.current = true
-        setState({ token: created.data.token, place: created.data })
-        setKind(null)
-      }
-    }
+    Object.keys(localStorage).filter((key) => key.startsWith('git.guest.')).forEach((key) => localStorage.removeItem(key))
 
     async function open() {
       setLoading(true)
       setKind(null)
-      const stored = localStorage.getItem(key)
-      if (stored) {
+      setState(null)
+      setPlace(null)
+      setActivateError(null)
+      try {
+        const identified = await api<{ data: Place & { requires_activation: boolean } }>('/guest/sessions', {
+          method: 'POST',
+          guest: true,
+          body: JSON.stringify({ hotel_code: hotelCode, room_code: roomCode }),
+        })
+        if (cancelled) return
+        setPlace(identified.data)
         try {
-          const context = await api<{ data: Place }>('/guest/context', { token: stored, guest: true })
+          const context = await api<{ data: Place }>('/guest/context', { guest: true })
           if (!cancelled) {
             sessionOpen.current = true
-            setState({ token: stored, place: context.data })
+            setState({ token: '', place: context.data })
           }
-          return
         } catch (reason) {
           if (!(reason instanceof ApiError) || (reason.status !== 401 && reason.status !== 404)) {
             if (!cancelled) setKind(reason instanceof ApiError ? guestAccessKind(reason.status, reason.message, reason.code) : 'error')
-            return
-          }
-          localStorage.removeItem(key)
-          if (reason.status === 404) {
-            if (!cancelled) setKind(guestAccessKind(reason.status, reason.message, reason.code))
-            return
           }
         }
-      }
-      try {
-        await openSession()
       } catch (reason) {
         if (!cancelled) {
           setKind(reason instanceof ApiError ? guestAccessKind(reason.status, reason.message, reason.code) : 'error')
@@ -98,7 +84,6 @@ export function GuestLayout() {
     function onExpired() {
       if (!sessionOpen.current) return
       sessionOpen.current = false
-      localStorage.removeItem(key)
       setState(null)
       setKind('expired')
     }
@@ -113,19 +98,40 @@ export function GuestLayout() {
     }
   }, [hotelCode, roomCode])
 
+  async function activate(event: FormEvent) {
+    event.preventDefault()
+    setActivating(true)
+    setActivateError(null)
+    try {
+      const created = await api<{ data: Place & { token: string } }>('/guest/activate', {
+        method: 'POST',
+        guest: true,
+        body: JSON.stringify({ hotel_code: hotelCode, room_code: roomCode, activation_code: code }),
+      })
+      sessionOpen.current = true
+      setState({ token: created.data.token, place: created.data })
+      setKind(null)
+    } catch (reason) {
+      setActivateError(reason instanceof ApiError ? reason.message : 'This activation code is not valid.')
+    } finally {
+      setActivating(false)
+    }
+  }
+
   const base = `/h/${hotelCode}/r/${roomCode}`
+  const branded = state?.place ?? place
 
   return (
     <div className={`app${state ? ' guest-app' : ''}`}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="guest-wrap topbar">
         <Link className="brand" to={base}>
-          {state?.place.hotel.logo_url
-            ? <img src={state.place.hotel.logo_url} alt="" />
+          {branded?.hotel.logo_url
+            ? <img src={branded.hotel.logo_url} alt="" />
             : <span className="mark">G</span>}
           <span>
-            <strong>{state?.place.hotel.name ?? 'GPIT Guest Services'}</strong>
-            <span>{state ? `Room ${state.place.room.number}` : t('scanTitle')}</span>
+            <strong>{branded?.hotel.name ?? 'GPIT Guest Services'}</strong>
+            <span>{branded ? `Room ${branded.room.number}` : t('scanTitle')}</span>
           </span>
         </Link>
       </header>
@@ -137,6 +143,31 @@ export function GuestLayout() {
           </button>
         ) : null}
         {loading && !state && !kind ? <p>{t('loading')}…</p> : null}
+        {!loading && !state && !kind && place ? (
+          <section className="card">
+            <p className="eyebrow">Checked-in guests</p>
+            <h1>Enter the code from reception</h1>
+            <p>Scanning this room card identifies {place.hotel.name}, room {place.room.number}. It does not open hotel services until reception has checked you in.</p>
+            {place.hotel.welcome_message ? <p className="muted">{place.hotel.welcome_message}</p> : null}
+            <form onSubmit={(event) => void activate(event)}>
+              <label className="field">
+                <span>Activation code</span>
+                <input
+                  value={code}
+                  onChange={(event) => setCode(event.target.value.toUpperCase())}
+                  autoComplete="one-time-code"
+                  inputMode="text"
+                  required
+                  minLength={10}
+                  placeholder="XXXX-XXXX-XXXX"
+                />
+              </label>
+              {activateError ? <p className="notice" role="alert">{activateError}</p> : null}
+              <button className="btn btn-primary" type="submit" disabled={activating}>Continue</button>
+            </form>
+            {place.hotel.contact_phone ? <p className="muted">Reception {place.hotel.contact_phone}</p> : null}
+          </section>
+        ) : null}
         {state ? <GuestContext.Provider value={state}><Outlet /></GuestContext.Provider> : null}
       </main>
       {state ? (

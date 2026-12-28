@@ -28,7 +28,11 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
     else headers.set('Authorization', `Bearer ${options.token}`)
   }
 
-  const response = await fetch(`${base}/api/v1${path}`, { ...options, headers })
+  const response = await fetch(`${base}/api/v1${path}`, {
+    ...options,
+    headers,
+    credentials: options.guest ? 'include' : options.credentials,
+  })
   const contentType = response.headers.get('content-type') ?? ''
   if (!contentType.includes('application/json')) {
     if (!response.ok) throw new ApiError(response.status, 'The server could not complete that request.')

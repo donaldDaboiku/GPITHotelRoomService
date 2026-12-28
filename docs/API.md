@@ -5,7 +5,7 @@ Base path `/api/v1`. JSON in and out. Errors use Laravel’s shape: `message`, a
 Authentication:
 
 - Staff: `Authorization: Bearer {token}` from `POST /staff/login`. Tokens expire after 12 hours.
-- Guest: `X-Guest-Token` from `POST /guest/sessions`.
+- Guest: HttpOnly cookie `git_guest` after `POST /guest/activate`. Tests may also send `X-Guest-Token`.
 - Platform routes accept only `platform_admin`. Hotel admin routes accept only `hotel_admin`. Other staff routes accept an active user of an active hotel.
 
 Prices and totals sent by the browser are rejected, not ignored.
@@ -22,9 +22,17 @@ Prices and totals sent by the browser are rejected, not ignored.
 { "hotel_code": "aurora-lagos", "room_code": "48-character-hex-public-code" }
 ```
 
-`201` returns `data.token`, `data.expires_at`, `data.hotel`, and `data.room`. Unknown codes return 404 with `code: qr_invalid`. Inactive hotels, inactive rooms, and revoked codes return 404 with `code: qr_revoked`. Older 32-character codes remain valid until they are reissued.
+`200` returns `data.hotel`, `data.room`, and `data.requires_activation: true`. It does not create a guest session. Unknown codes return 404 with `code: qr_invalid`. Inactive hotels, inactive rooms, and revoked codes return 404 with `code: qr_revoked`. Older 32-character codes remain valid until they are reissued.
 
-`GET /guest/context` returns 401 with `code` `session_invalid`, `session_expired`, or `session_revoked` when the guest token cannot be used.
+`POST /guest/activate`
+
+```json
+{ "hotel_code": "aurora-lagos", "room_code": "48-character-hex-public-code", "activation_code": "XXXX-XXXX-XXXX" }
+```
+
+`201` sets the `git_guest` cookie and returns `data.token` for API clients. The code must belong to an active occupant of an active stay in the scanned room. Invalid, expired, used, or mismatched codes return 422 with `code: activation_invalid`.
+
+`GET /guest/context` returns 401 with `code` `session_invalid`, `session_expired`, `session_revoked`, or `stay_closed` when the guest session cannot be used.
 
 `GET /guest/context` returns the same hotel and room payload.
 
@@ -100,7 +108,11 @@ Reject and cancel require a note of at least 3 characters. The server allow-list
 
 `POST /staff/requests/{id}/escalate` `{ "note" }` sets priority to urgent and notifies administrators.
 
-`POST /staff/requests/{id}/payment` `{ "payment_status": "unpaid" | "paid" | "refunded" }`
+`POST /staff/requests/{id}/payment` `{ "method": "cash" | "pos" | "bank_transfer" | "pay_reception", "amount_minor"?, "reference"? }` records a ledger payment. Omitting `amount_minor` records the outstanding balance. `payment_status` is prohibited.
+
+`POST /staff/requests/{id}/refund` `{ "amount_minor"?, "reference"? }` records a refund against recorded payments.
+
+Reception and hotel administrators can also use `GET/POST /staff/stays`, checkout, extend, occupant, and activation-code routes. Activation codes are returned only at issuance.
 
 `POST /staff/requests/{id}/items/{item}/unavailable` `{ "note" }` zeroes that line and recalculates the total from the stored rates. Blocked after the request is paid or refunded.
 

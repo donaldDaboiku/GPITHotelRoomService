@@ -90,6 +90,8 @@ class HotelOperationsTest extends TestCase
             'hotel_code' => $world->hotel->public_code,
             'room_code' => $world->roomCode,
         ])->assertNotFound()->assertJsonPath('message', 'This room link is no longer active.');
+
+        $this->assertSame(0, GuestAccessToken::query()->count());
     }
 
     public function test_guest_request_is_validated_and_private(): void
@@ -248,8 +250,8 @@ class HotelOperationsTest extends TestCase
         $order = HotelRequest::query()->firstOrFail();
         $admin = $world->admin->createToken('t')->plainTextToken;
         $this->withToken($admin)->postJson('/api/v1/staff/requests/'.$order->id.'/payment', [
-            'payment_status' => 'paid',
-        ])->assertOk();
+            'method' => 'pay_reception',
+        ])->assertOk()->assertJsonPath('data.payment_status', 'paid');
 
         $this->withHeader('X-Guest-Token', $token)->postJson('/api/v1/guest/orders', [
             'payment_method' => 'cash_delivery',
@@ -338,6 +340,8 @@ class HotelOperationsTest extends TestCase
             HotelRequest::query()->create([
                 'hotel_id' => $world->hotel->id,
                 'room_id' => $world->room->id,
+                'stay_id' => $token->stay_id,
+                'occupant_id' => $token->occupant_id,
                 'department_id' => $world->housekeeping->department_id,
                 'guest_access_token_id' => $token->id,
                 'type' => 'service',
@@ -398,9 +402,6 @@ class HotelOperationsTest extends TestCase
 
     private function guest(Scenario $world): string
     {
-        return $this->postJson('/api/v1/guest/sessions', [
-            'hotel_code' => $world->hotel->public_code,
-            'room_code' => $world->roomCode,
-        ])->assertCreated()->json('data.token');
+        return \Tests\Support\GuestAccess::token($this, $world);
     }
 }

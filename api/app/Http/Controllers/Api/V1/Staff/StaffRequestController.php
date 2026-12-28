@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Staff;
 
-use App\Enums\PaymentStatus;
 use App\Enums\RequestPriority;
 use App\Enums\RequestStatus;
 use App\Enums\RequestType;
@@ -14,6 +13,7 @@ use App\Models\HotelRequest;
 use App\Models\RequestItem;
 use App\Services\AuditLogger;
 use App\Services\NotificationDispatcher;
+use App\Services\PaymentLedger;
 use App\Services\RequestPresenter;
 use App\Services\RequestWorkflow;
 use App\Support\Access;
@@ -24,7 +24,10 @@ use Illuminate\Validation\Rule;
 
 class StaffRequestController extends Controller
 {
-    public function __construct(private readonly RequestWorkflow $workflow) {}
+    public function __construct(
+        private readonly RequestWorkflow $workflow,
+        private readonly PaymentLedger $payments,
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -34,6 +37,7 @@ class StaffRequestController extends Controller
             'status' => ['nullable', Rule::enum(RequestStatus::class)],
             'type' => ['nullable', Rule::enum(RequestType::class)],
             'department_id' => ['nullable', 'integer'],
+            'room_id' => ['nullable', 'integer'],
             'priority' => ['nullable', Rule::enum(RequestPriority::class)],
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date'],
@@ -50,6 +54,9 @@ class StaffRequestController extends Controller
         }
         if (! empty($data['department_id'])) {
             $query->where('department_id', $data['department_id']);
+        }
+        if (! empty($data['room_id'])) {
+            $query->where('room_id', $data['room_id']);
         }
         if (! empty($data['priority'])) {
             $query->where('priority', $data['priority']);
@@ -204,22 +211,45 @@ class StaffRequestController extends Controller
 
     public function payment(Request $request, int $id): JsonResponse
     {
-        $data = $request->validate([
-            'payment_status' => ['required', Rule::in(['unpaid', 'paid', 'refunded'])],
-        ]);
         $row = StaffRequestFinder::find($request->user(), $id);
         abort_unless(Access::canRecordPayment($request->user(), $row), 403);
-        if (in_array($row->status, [RequestStatus::Cancelled, RequestStatus::Rejected], true) && $data['payment_status'] === 'paid') {
-            abort(422, 'A cancelled or rejected request cannot be marked as paid.');
-        }
-        $row->payment_status = PaymentStatus::from($data['payment_status']);
-        $row->save();
-        AuditLogger::record($request->user(), 'request.payment', $row, [
-            'payment_status' => $row->payment_status->value,
-            'total_minor' => (int) $row->total_minor,
-        ], $request->ip(), $row->hotel_id);
+        $data = $request->validate([
+            'amount_minor' => ['nullable', 'integer', 'min:1'],
+            'method' => ['required', Rule::in(['cash', 'pos', 'bank_transfer', 'pay_reception'])],
+            'reference' => ['nullable', 'string', 'max:64'],
+            'payment_status' => ['prohibited'],
+        ]);
+        $amount = (int) ($data['amount_minor'] ?? $this->payments->outstanding($row));
+        $updated = $this->payments->record(
+            $request->user(),
+            $row,
+            $amount,
+            $data['method'],
+            $data['reference'] ?? null,
+            $request->ip(),
+        );
 
-        return response()->json(['data' => RequestPresenter::staff($row->refresh(), $request->user())]);
+        return response()->json(['data' => RequestPresenter::staff($updated, $request->user())]);
+    }
+
+    public function refund(Request $request, int $id): JsonResponse
+    {
+        $row = StaffRequestFinder::find($request->user(), $id);
+        abort_unless(Access::canRecordPayment($request->user(), $row), 403);
+        $data = $request->validate([
+            'amount_minor' => ['nullable', 'integer', 'min:1'],
+            'reference' => ['nullable', 'string', 'max:64'],
+        ]);
+        $amount = (int) ($data['amount_minor'] ?? $this->payments->paid($row));
+        $updated = $this->payments->refund(
+            $request->user(),
+            $row,
+            $amount,
+            $data['reference'] ?? null,
+            $request->ip(),
+        );
+
+        return response()->json(['data' => RequestPresenter::staff($updated, $request->user())]);
     }
 
     public function unavailable(Request $request, int $id, int $item): JsonResponse

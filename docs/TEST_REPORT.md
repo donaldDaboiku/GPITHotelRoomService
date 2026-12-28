@@ -1,6 +1,16 @@
 # Test report
 
-Latest pass: 23 December 2026. Earlier results from 16–17 October 2026 are kept below. Later the same day the supported database changed from PostgreSQL to MySQL. `php artisan migrate:fresh --seed` and `php artisan test` then passed on MySQL 9.6: 29 tests, 190 assertions. The October and earlier December rows below still describe the PostgreSQL drills.
+Latest pass: 23 December 2026, after the check-in access-control change. `php artisan migrate` applied `2026_12_23_180000_add_stays_activation_and_payments` to local `git_hotel`. `migrate:fresh` was not run.
+
+| Command | Working directory | Result |
+| --- | --- | --- |
+| `php artisan test` | `api` | **Passed.** 39 tests, 281 assertions. |
+| `npm test` | `web` | **Passed.** 7 files, 13 tests. |
+| `npm run build` | `web` | **Passed.** `dist/assets/index-DYKSgpcR.js` (348.16 kB, gzip 100.67 kB) and CSS 7.64 kB. |
+
+Browser check on http://localhost:5173: scanning Aurora room 101 showed the activation screen and did not open Food, Services, or Requests. Reception checked in Ada Guest, the guest entered the one-time code, the menu loaded, a reload kept the session, and checkout returned the room QR to the activation screen.
+
+Earlier results from 16–17 October 2026 are kept below. Later the same day the supported database changed from PostgreSQL to MySQL. `php artisan migrate:fresh --seed` and `php artisan test` then passed on MySQL 9.6: 29 tests, 190 assertions. The October and earlier December rows below still describe the PostgreSQL drills.
 
 ## 23 December 2026
 

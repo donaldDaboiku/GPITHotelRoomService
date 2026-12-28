@@ -361,6 +361,8 @@ final class GuestSubmissionService
                 'room_id' => $token->room_id,
                 'department_id' => $departmentId,
                 'guest_access_token_id' => $token->id,
+                'stay_id' => $token->stay_id,
+                'occupant_id' => $token->occupant_id,
                 'type' => $type,
                 'status' => RequestStatus::Submitted,
                 'guest_note' => $note,
@@ -459,15 +461,25 @@ final class GuestSubmissionService
 
     private function recentDuplicate(GuestAccessToken $token, string $hash): ?HotelRequest
     {
-        return HotelRequest::query()
-            ->where('guest_access_token_id', $token->id)
+        $query = HotelRequest::query()
             ->where('payload_hash', $hash)
-            ->where('created_at', '>=', now()->subSeconds(60))
-            ->first();
+            ->where('created_at', '>=', now()->subSeconds(60));
+        if ($token->occupant_id) {
+            $query->where('occupant_id', $token->occupant_id);
+        } else {
+            $query->where('guest_access_token_id', $token->id);
+        }
+
+        return $query->first();
     }
 
     private function owns(GuestAccessToken $token, HotelRequest $request): void
     {
+        if ($token->occupant_id) {
+            abort_unless((int) $request->occupant_id === (int) $token->occupant_id, 404);
+
+            return;
+        }
         abort_unless((int) $request->guest_access_token_id === (int) $token->id, 404);
     }
 

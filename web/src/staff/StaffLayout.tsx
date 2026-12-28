@@ -46,6 +46,7 @@ export function StaffLayout() {
         </div>
         <nav className="desk-nav" aria-label="Staff">
           <NavLink to="/staff" end>Dashboard</NavLink>
+          {user.role === 'hotel_admin' || user.role === 'receptionist' ? <NavLink to="/staff/reception">Reception</NavLink> : null}
           <NavLink to="/staff/requests">Requests {notes > 0 ? `(${notes})` : ''}</NavLink>
           {user.role === 'hotel_admin' ? <NavLink to="/admin">Hotel setup</NavLink> : null}
         </nav>

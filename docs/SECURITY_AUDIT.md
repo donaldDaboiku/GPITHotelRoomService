@@ -31,12 +31,23 @@ Date: 16 October 2026. Method: code review of authentication, tenant scope, uplo
 ## Unresolved issues
 
 1. **Namecheap is not deployed yet.** Locally, production mode booted on a clean database with the real application key, and `/api/v1/health` returned 200. The live Namecheap account still needs PHP 8.4, MySQL, `.env`, migrations, SSL, and a check of `https://your-domain/api/v1/health`.
-2. **Tokens in `localStorage`.** This matches the current bearer design. A content security policy reduces script injection. It does not remove the risk if a script is allowed later. Moving to HTTP-only cookies needs a planned change to Sanctum’s SPA cookie flow, CSRF, and the guest header. That migration was not started.
+2. **Staff tokens remain in `localStorage`.** Guest sessions now use an HttpOnly `git_guest` cookie after check-in activation. Staff still use Sanctum bearer tokens with a 12-hour expiry. Moving staff to cookies needs Sanctum SPA CSRF and was not done in this change.
 3. **SQLite file still on `origin/main`.** The deletion is local until it is committed and pushed.
 4. **No self-service password reset.** There is no mail provider. Hotel administrators can set a new staff password. Rate limiting a reset endpoint does not apply because the endpoint does not exist.
 5. **HSTS and the page content security policy** are in the image config and were not observed on a live HTTPS response.
 6. **Backups, alerting, and rollback** are documented and were not executed against production.
 7. **External email, SMS, WhatsApp, and card payments** are not implemented. Do not tell a hotel those channels are live.
+
+## Production security checklist
+
+- Set `APP_DEBUG=false`, HTTPS, and a unique `APP_KEY`.
+- Leave `TRUSTED_PROXIES` empty until the Namecheap proxy addresses are confirmed.
+- Run `php artisan migrate --force` only after a database backup. Do not run `migrate:fresh`.
+- Confirm a room QR opens the activation screen, not guest services.
+- Confirm checkout ends the guest cookie session.
+- Confirm staff from Hotel A cannot open Hotel B stays or requests.
+- Do not treat unpaid orders as revenue. Record payments in the ledger.
+- Email, SMS, WhatsApp, and online card payment are not live until a provider is configured.
 
 ## Tests that cover the security changes
 

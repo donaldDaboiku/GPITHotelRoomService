@@ -11,7 +11,7 @@ const copy: Record<GuestAccessKind, { title: string; body: string }> = {
   },
   expired: {
     title: 'Your guest session has ended',
-    body: 'Scan the QR code in your room again to continue. You do not need an account.',
+    body: 'Scan the QR code in your room again and enter the activation code from reception.',
   },
   error: {
     title: 'The guest portal could not be opened',

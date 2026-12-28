@@ -22,6 +22,7 @@ type HotelProfile = {
   feedback_revisions: boolean
   guest_messages_enabled: boolean
   block_outside_hours: boolean
+  allow_overlapping_stays: boolean
   service_hours: Record<string, DayHours>
   notification_preferences: { in_app: boolean; email: boolean; sms: boolean; whatsapp: boolean }
   notification_note: string
@@ -93,6 +94,7 @@ export function HotelPage() {
           feedback_revisions: form.get('feedback_revisions') === 'on',
           guest_messages_enabled: form.get('guest_messages_enabled') === 'on',
           block_outside_hours: form.get('block_outside_hours') === 'on',
+          allow_overlapping_stays: form.get('allow_overlapping_stays') === 'on',
           service_hours,
           notification_preferences: {
             in_app: true,
@@ -188,6 +190,7 @@ export function HotelPage() {
             <label className="row"><input name="feedback_revisions" type="checkbox" defaultChecked={hotel.feedback_revisions} /> Allow feedback revisions</label>
             <label className="row"><input name="guest_messages_enabled" type="checkbox" defaultChecked={hotel.guest_messages_enabled} /> Guest-visible staff messages</label>
             <label className="row"><input name="block_outside_hours" type="checkbox" defaultChecked={hotel.block_outside_hours} /> Block requests outside service hours</label>
+            <label className="row"><input name="allow_overlapping_stays" type="checkbox" defaultChecked={hotel.allow_overlapping_stays} /> Allow overlapping stays in one room</label>
             <h3>Service hours</h3>
             {days.map((day) => {
               const row = hotel.service_hours[day] ?? { closed: false, open: '07:00', close: '22:00' }

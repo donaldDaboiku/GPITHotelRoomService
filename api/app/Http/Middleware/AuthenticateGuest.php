@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Enums\HotelStatus;
+use App\Enums\OccupantStatus;
 use App\Enums\QrTokenStatus;
 use App\Models\GuestAccessToken;
+use App\Support\GuestSessionCookie;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +17,7 @@ class AuthenticateGuest
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $plain = (string) $request->header('X-Guest-Token', '');
+        $plain = GuestSessionCookie::read($request);
         if (strlen($plain) < 40) {
             abort(response()->json(['message' => 'Guest session is missing or invalid.', 'code' => 'session_invalid'], 401));
         }
@@ -33,6 +35,8 @@ class AuthenticateGuest
 
         $hotel = $token->hotel()->with('settings')->first();
         $room = $token->room;
+        $stay = $token->stay;
+        $occupant = $token->occupant;
         $activeQr = $room?->qrTokens()->where('status', QrTokenStatus::Active->value)->exists();
         if (
             $hotel === null
@@ -43,6 +47,18 @@ class AuthenticateGuest
         ) {
             abort(response()->json(['message' => 'This room link is no longer active.', 'code' => 'qr_revoked'], 404));
         }
+        if (
+            $stay === null
+            || $occupant === null
+            || (int) $stay->hotel_id !== (int) $hotel->id
+            || (int) $stay->room_id !== (int) $room->id
+            || (int) $occupant->stay_id !== (int) $stay->id
+            || (int) $occupant->hotel_id !== (int) $hotel->id
+            || $occupant->status !== OccupantStatus::Active
+            || ! $stay->isOpen()
+        ) {
+            abort(response()->json(['message' => 'This stay is no longer active.', 'code' => 'stay_closed'], 401));
+        }
 
         if ($token->last_seen_at === null || $token->last_seen_at->lt(now()->subMinutes(5))) {
             $token->forceFill(['last_seen_at' => now()])->save();
@@ -51,6 +67,8 @@ class AuthenticateGuest
         $request->attributes->set('guestToken', $token);
         $request->attributes->set('guestHotel', $hotel);
         $request->attributes->set('guestRoom', $room);
+        $request->attributes->set('guestStay', $stay);
+        $request->attributes->set('guestOccupant', $occupant);
 
         return $next($request);
     }
