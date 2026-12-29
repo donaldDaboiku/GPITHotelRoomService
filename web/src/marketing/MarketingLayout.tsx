@@ -18,9 +18,8 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="site-wrap site-nav">
-          <Link className="site-brand" to="/" onClick={() => setOpen(false)}>
-            <img src="/gpit-hospitality.jpg" alt="GPIT Hospitality" />
-            <span>GPIT Hospitality</span>
+          <Link className="site-brand" to="/" aria-label="GPIT Hospitality" onClick={() => setOpen(false)}>
+            <img src="/gpit-hospitality.png" alt="GPIT Hospitality" />
           </Link>
           <button
             className="site-menu"
