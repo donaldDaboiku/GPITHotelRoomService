@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\Guest\GuestCatalogController;
 use App\Http\Controllers\Api\V1\Guest\GuestRequestController;
 use App\Http\Controllers\Api\V1\Guest\GuestSessionController;
+use App\Http\Controllers\Api\V1\DemoRequestController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Platform\PlatformHotelController;
 use App\Http\Controllers\Api\V1\Staff\StaffAuthController;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::get('health', HealthController::class);
+    Route::post('demo-requests', [DemoRequestController::class, 'store'])->middleware('throttle:demo-request');
 
     Route::prefix('guest')->middleware('throttle:guest-session')->group(function () {
         Route::post('sessions', [GuestSessionController::class, 'store']);
@@ -123,5 +125,6 @@ Route::prefix('v1')->group(function () {
         Route::get('hotels', [PlatformHotelController::class, 'index']);
         Route::post('hotels', [PlatformHotelController::class, 'store']);
         Route::patch('hotels/{hotel}/status', [PlatformHotelController::class, 'status']);
+        Route::get('demo-requests', [DemoRequestController::class, 'index']);
     });
 });

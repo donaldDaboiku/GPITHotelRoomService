@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, setStaffToken, setStaffUser, type StaffUser } from '../api/client'
 import { Notice } from '../components/ui'
 import { t } from '../i18n/en'
+import { usePageMeta } from '../marketing/usePageMeta'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -10,6 +11,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
+  usePageMeta('Staff sign in | GPIT Hospitality', 'Sign in to the GPIT Hospitality hotel dashboard.')
 
   async function submit(event: FormEvent) {
     event.preventDefault()

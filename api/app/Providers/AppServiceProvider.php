@@ -31,5 +31,6 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by('guest-submit:'.sha1($token).'|'.$request->ip());
         });
         RateLimiter::for('guest-read', fn (Request $request) => Limit::perMinute(120)->by('guest-read:'.$request->ip()));
+        RateLimiter::for('demo-request', fn (Request $request) => Limit::perMinute(5)->by('demo-request:'.$request->ip()));
     }
 }

@@ -6,9 +6,10 @@ import { LandingPage } from './LandingPage'
 describe('LandingPage', () => {
   afterEach(() => { cleanup() })
 
-  it('shows the GPIT Hospitality logo and product name', () => {
+  it('shows the GPIT Hospitality marketing headline and demo action', () => {
     render(<MemoryRouter><LandingPage /></MemoryRouter>)
-    expect(screen.getByRole('img', { name: 'GPIT Hospitality' }).getAttribute('src')).toBe('/gpit-hospitality.jpg')
-    expect(screen.getByRole('heading', { name: 'GPIT Hotel Room Service' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Better Guest Experiences. Smarter Hotel Operations.' })).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: 'Request a Demo' }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Everything Your Guests Need, in One Place.' })).toBeTruthy()
   })
 })

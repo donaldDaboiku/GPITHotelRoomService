@@ -11,7 +11,11 @@ import { GuestLayout } from './guest/GuestLayout'
 import { MenuPage } from './guest/MenuPage'
 import { RequestDetailPage, RequestsPage } from './guest/RequestsPage'
 import { ServicesPage as GuestServicesPage } from './guest/ServicesPage'
+import { ContactPage } from './pages/ContactPage'
+import { DemoPage } from './pages/DemoPage'
 import { LandingPage } from './pages/LandingPage'
+import { PrivacyPage } from './pages/PrivacyPage'
+import { TermsPage } from './pages/TermsPage'
 import { PlatformPage } from './platform/PlatformPage'
 import { DashboardPage } from './staff/DashboardPage'
 import { LoginPage } from './staff/LoginPage'
@@ -25,6 +29,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/demo" element={<DemoPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/staff/login" element={<LoginPage />} />
         <Route path="/platform" element={<PlatformPage />} />
         <Route path="/h/:hotelCode/r/:roomCode" element={<GuestLayout />}>

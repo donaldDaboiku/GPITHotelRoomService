@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useParams } from 'react-router-dom'
 import { ApiError, api } from '../api/client'
 import { t } from '../i18n/en'
 import { guestAccessKind, type GuestAccessKind } from '../lib/qr'
+import { usePageMeta } from '../marketing/usePageMeta'
 import { GuestAccessNotice } from './GuestAccessNotice'
 
 export type Place = {
@@ -34,6 +35,7 @@ export function useGuest(): GuestState {
 }
 
 export function GuestLayout() {
+  usePageMeta('Guest services | GPIT Hospitality', 'Hotel guest service page for a checked-in stay.')
   const { hotelCode = '', roomCode = '' } = useParams()
   const [state, setState] = useState<GuestState | null>(null)
   const [place, setPlace] = useState<Place | null>(null)

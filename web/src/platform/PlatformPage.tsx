@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, setStaffToken, setStaffUser, staffToken, staffUser } from '../api/client'
 import { Modal } from '../components/Modal'
 import { Notice } from '../components/ui'
+import { usePageMeta } from '../marketing/usePageMeta'
 
 type HotelRow = {
   id: number
@@ -22,12 +23,25 @@ type Health = {
   requests_today: number
 }
 
+type DemoLead = {
+  id: number
+  intent: string
+  name: string
+  hotel_name: string
+  email: string
+  phone: string | null
+  city: string | null
+  message: string | null
+}
+
 export function PlatformPage() {
+  usePageMeta('Platform | GPIT Hospitality', 'GPIT Hospitality platform administration.')
   const navigate = useNavigate()
   const [hotels, setHotels] = useState<HotelRow[]>([])
   const [health, setHealth] = useState<Health | null>(null)
   const [error, setError] = useState<unknown>(null)
   const [creating, setCreating] = useState(false)
+  const [leads, setLeads] = useState<DemoLead[]>([])
 
   useEffect(() => {
     const user = staffUser()
@@ -38,9 +52,11 @@ export function PlatformPage() {
     Promise.all([
       api<{ data: HotelRow[] }>('/platform/hotels', { token: staffToken() }),
       api<{ data: Health }>('/platform/health', { token: staffToken() }),
-    ]).then(([list, pulse]) => {
+      api<{ data: DemoLead[] }>('/platform/demo-requests', { token: staffToken() }),
+    ]).then(([list, pulse, demo]) => {
       setHotels(list.data)
       setHealth(pulse.data)
+      setLeads(demo.data)
     }).catch(setError)
   }, [navigate])
 
@@ -106,6 +122,18 @@ export function PlatformPage() {
           <article className="card stat"><span className="muted">Requests today</span><strong>{health.requests_today}</strong></article>
           <article className="card stat"><span className="muted">Registered</span><strong>{health.hotels}</strong></article>
         </div>
+      ) : null}
+      {leads.length > 0 ? (
+        <section className="list">
+          <h2>Demo requests</h2>
+          {leads.map((lead) => (
+            <article key={lead.id} className="list-row">
+              <strong>{lead.hotel_name}</strong>
+              <p className="muted">{lead.intent} · {lead.name} · {lead.email}{lead.phone ? ` · ${lead.phone}` : ''}{lead.city ? ` · ${lead.city}` : ''}</p>
+              {lead.message ? <p>{lead.message}</p> : null}
+            </article>
+          ))}
+        </section>
       ) : null}
       <div className="list">
         {hotels.map((hotel) => (

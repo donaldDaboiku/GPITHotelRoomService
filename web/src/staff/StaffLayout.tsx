@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { api, setStaffToken, setStaffUser, staffToken, staffUser, type StaffUser } from '../api/client'
+import { usePageMeta } from '../marketing/usePageMeta'
 
 export function StaffLayout() {
+  usePageMeta('Hotel dashboard | GPIT Hospitality', 'GPIT Hospitality hotel operations dashboard.')
   const navigate = useNavigate()
   const user = staffUser()
   const [notes, setNotes] = useState(0)
