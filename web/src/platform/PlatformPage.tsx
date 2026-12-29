@@ -90,7 +90,7 @@ export function PlatformPage() {
     <main className="wrap page">
       <div className="topbar">
         <div>
-          <p className="eyebrow">GIT System</p>
+          <p className="eyebrow">GPIT System</p>
           <h1>Platform</h1>
         </div>
         <div className="actions">

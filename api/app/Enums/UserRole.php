@@ -15,7 +15,7 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
-            self::PlatformAdmin => 'GIT platform administrator',
+            self::PlatformAdmin => 'GPIT platform administrator',
             self::HotelAdmin => 'Hotel administrator',
             self::Receptionist => 'Receptionist',
             self::ServiceStaff => 'Service staff',

@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 export function LandingPage() {
   return (
     <main className="guest-wrap page">
+      <img className="brand-logo" src="/gpit-hospitality.jpg" alt="GPIT Hospitality" />
       <p className="eyebrow">GreenPasture Integrated Tech System</p>
-      <h1>GIT Hotel Room Service</h1>
+      <h1>GPIT Hotel Room Service</h1>
       <p>Scan the card in your room. You can request service, order food, and follow the request without creating an account.</p>
       <section className="card">
         <h2>Guests</h2>

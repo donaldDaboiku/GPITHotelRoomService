@@ -38,7 +38,7 @@ export function StaffLayout() {
           <Link className="brand" to="/staff">
             <span className="mark">G</span>
             <span>
-              <strong>{user.hotel?.name ?? 'GIT Hotel'}</strong>
+              <strong>{user.hotel?.name ?? 'GPIT Hotel'}</strong>
               <span>{user.role_label} · {user.name}</span>
             </span>
           </Link>

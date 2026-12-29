@@ -1,6 +1,6 @@
 # GPIT Guest Services
 
-GIT Hotel Room Service is the guest room-service application. Product screens also use the name GPIT Guest Services.
+GPIT Hotel Room Service is the guest room-service application. Product screens also use the name GPIT Guest Services.
 
 Guest room service for hotels, built by GreenPasture Integrated Tech System. Scanning a room QR identifies the room. Reception check-in and an activation code authorize the guest. Checkout ends access. Staff process requests in a browser. No guest account and no installed app.
 
@@ -20,7 +20,7 @@ After setup and `php artisan db:seed`, sign in at http://localhost:5173/staff/lo
 
 | Person | Email | Role |
 | --- | --- | --- |
-| Platform | platform@gitsystem.test | GIT platform administrator |
+| Platform | platform@gitsystem.test | GPIT platform administrator |
 | Ada Okonkwo | ada.admin@aurora.test | Aurora Suites administrator |
 | Tunde Bakare | tunde.reception@aurora.test | Reception |
 | Chioma Eze | chioma.housekeeping@aurora.test | Housekeeping |

@@ -1,6 +1,6 @@
-# GIT Hotel Room Service — Architecture
+# GPIT Hotel Room Service — Architecture
 
-GreenPasture Integrated Tech System (GIT System) guest room-service application. The workspace was empty, so this is a new two-application repository. No existing code was replaced.
+GreenPasture Integrated Tech System (GPIT System) guest room-service application. The workspace was empty, so this is a new two-application repository. No existing code was replaced.
 
 ## Applications
 

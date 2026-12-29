@@ -32,7 +32,8 @@ export function LoginPage() {
 
   return (
     <main className="guest-wrap page">
-      <p className="eyebrow">GIT System</p>
+      <img className="brand-logo brand-logo-sm" src="/gpit-hospitality.jpg" alt="GPIT Hospitality" />
+      <p className="eyebrow">GPIT System</p>
       <h1>{t('staffSignIn')}</h1>
       <form className="card" onSubmit={(event) => void submit(event)}>
         <Notice error={error} />

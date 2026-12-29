@@ -37,7 +37,7 @@ class DemoSeeder extends Seeder
         $qr = app(QrCodeService::class);
 
         User::query()->create([
-            'name' => 'GIT Platform Admin',
+            'name' => 'GPIT Platform Admin',
             'email' => 'platform@gitsystem.test',
             'password' => $password,
             'role' => UserRole::PlatformAdmin,
