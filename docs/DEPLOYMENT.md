@@ -4,7 +4,7 @@ The production host is Namecheap shared hosting with cPanel. Do not use Render. 
 
 This app needs PHP 8.3 or newer and MySQL 8.0.16 or newer, or MariaDB 10.5 or newer. Namecheap shared hosting includes MySQL. The database user needs `CREATE`, `ALTER`, and `INDEX` so migrations can add the generated QR column and check constraints.
 
-Build the React app on your computer. Upload the built files. Shared hosting does not need Docker, nginx, or `npm run dev`.
+Build the React app on your computer. Upload the built files, or deploy from GitHub with cPanel Git Version Control. Shared hosting does not need Docker, nginx, or `npm run dev`.
 
 ## What to upload
 
@@ -83,6 +83,24 @@ php artisan route:cache
 10. Open `https://your-domain.example/staff/login` and confirm the staff sign-in page loads. A refresh on that URL must still show the page, not a 404.
 
 Do not seed the demo hotel on the live database. Create the platform administrator yourself, then create each hotel from the platform screen.
+
+## Update from GitHub
+
+cPanel reads `.cpanel.yml` in the repository root. A GitHub push does not update a cloned cPanel repository by itself.
+
+1. Build the React app and copy `web/dist` into `api/public`, then commit those built files. The live host does not run `npm`.
+2. Push `main` to GitHub.
+3. In cPanel, open **Git Version Control**. If the repository is not listed yet, create it with **Clone a Repository**:
+   - Clone URL: `https://github.com/donaldDaboiku/GIT-HotelRoomService.git`
+   - Repository Path: `/home/gitsrcgt/repositories/GIT-HotelRoomService`
+   - Keep this clone outside the live site folder.
+4. Open **Manage**, then **Pull or Deploy**.
+5. Click **Update from Remote**.
+6. Click **Deploy HEAD Commit**.
+
+The deploy script copies `api/` into `/home/gitsrcgt/gpithotelroomservice.gitsystemng.com/GPITHotelRoomService-main/api`. It keeps the live `.env`, uploaded files, and `vendor`, then runs Composer, `php artisan migrate --force`, and the Laravel cache commands. It does not seed the database and it does not run `migrate:fresh`.
+
+If deployment fails, read the newest `~/.cpanel/logs/*git_deploy.log` file. Confirm the document root is still `.../GPITHotelRoomService-main/api/public`.
 
 QR codes use `FRONTEND_URL`. After the domain is live, print the room cards from the hotel administrator screen. An old localhost link will not open the live room.
 

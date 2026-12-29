@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/gitsrcgt/gpithotelroomservice.gitsystemng.com/GPITHotelRoomService-main/api
+    - /bin/bash deploy/cpanel-deploy.sh
