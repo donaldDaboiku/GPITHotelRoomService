@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\DemoRequest;
+use App\Services\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -51,20 +52,41 @@ class DemoRequestController extends Controller
 
     public function index(): JsonResponse
     {
-        $rows = DemoRequest::query()->latest('id')->limit(50)->get();
+        // ponytail: open requests first, capped at 200 rows; add pagination if leads outgrow it.
+        $rows = DemoRequest::query()->orderByRaw('handled_at is not null')->latest('id')->limit(200)->get();
 
         return response()->json([
-            'data' => $rows->map(fn (DemoRequest $row) => [
-                'id' => $row->id,
-                'intent' => $row->intent,
-                'name' => $row->name,
-                'hotel_name' => $row->hotel_name,
-                'email' => $row->email,
-                'phone' => $row->phone,
-                'city' => $row->city,
-                'message' => $row->message,
-                'created_at' => $row->created_at?->toIso8601String(),
-            ])->values(),
+            'data' => $rows->map(fn (DemoRequest $row) => $this->payload($row))->values(),
         ]);
+    }
+
+    public function update(Request $request, int $demoRequest): JsonResponse
+    {
+        $data = $request->validate(['handled' => ['required', 'boolean']]);
+        $row = DemoRequest::query()->findOrFail($demoRequest);
+        $handled = (bool) $data['handled'];
+        $row->update(['handled_at' => $handled ? ($row->handled_at ?? now()) : null]);
+        AuditLogger::record($request->user(), $handled ? 'demo_request.handled' : 'demo_request.reopened', $row, ['hotel_name' => $row->hotel_name], $request->ip());
+
+        return response()->json(['data' => $this->payload($row)]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function payload(DemoRequest $row): array
+    {
+        return [
+            'id' => $row->id,
+            'intent' => $row->intent,
+            'name' => $row->name,
+            'hotel_name' => $row->hotel_name,
+            'email' => $row->email,
+            'phone' => $row->phone,
+            'city' => $row->city,
+            'message' => $row->message,
+            'handled_at' => $row->handled_at?->toIso8601String(),
+            'created_at' => $row->created_at?->toIso8601String(),
+        ];
     }
 }

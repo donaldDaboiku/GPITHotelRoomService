@@ -178,13 +178,29 @@ The report separates `food_order_value_minor`, `food_payments_received_minor`, `
 
 `GET /platform/health`
 
-`GET /platform/hotels` returns name, public code, status, plan, and counts. It does not return guest requests or notes.
+`GET /platform/hotels` returns name, public code, status, contact details, plan, renewal date, hotel administrators, last staff sign-in, and counts. It does not return guest requests or notes.
 
-`POST /platform/hotels` creates a hotel, departments, settings, and the first hotel administrator.
+`POST /platform/hotels` creates a hotel, departments, settings, and the first hotel administrator. `plan` and `renews_on` (`YYYY-MM-DD`) are optional.
+
+`PATCH /platform/hotels/{id}` `{ "name", "contact_email", "contact_phone", "address", "plan", "renews_on" }`. The renewal date is a reminder only. It does not bill or suspend the hotel.
 
 `PATCH /platform/hotels/{id}/status` `{ "status": "active" | "suspended" | "deactivated" }`
 
 Suspending or deactivating a hotel deletes that hotel’s staff tokens.
+
+`POST /platform/hotels/{id}/admins` `{ "name", "email", "password" }` adds a hotel administrator.
+
+`POST /platform/hotels/{id}/admins/{user}/password` `{ "password" }` sets a new password and signs that administrator out.
+
+`PATCH /platform/hotels/{id}/admins/{user}/status` `{ "status": "active" | "suspended" }`
+
+`GET /platform/demo-requests` lists up to 200 demo and contact requests, open ones first.
+
+`PATCH /platform/demo-requests/{id}` `{ "handled": true | false }`
+
+`GET /platform/activity` returns the latest 100 actions by platform administrators.
+
+`POST /platform/password` `{ "current_password", "password", "password_confirmation" }` changes the signed-in platform administrator’s password and ends their other sessions.
 
 ## Limits
 

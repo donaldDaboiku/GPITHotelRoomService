@@ -50,6 +50,11 @@ class Hotel extends Model
         return $this->hasMany(User::class);
     }
 
+    public function requests(): HasMany
+    {
+        return $this->hasMany(HotelRequest::class);
+    }
+
     public function subscription(): HasOne
     {
         return $this->hasOne(HotelSubscription::class);

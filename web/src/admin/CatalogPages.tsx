@@ -55,7 +55,6 @@ export function ServicesPage() {
         token: staffToken(),
         body: JSON.stringify({ name: form.get('name'), kind: form.get('kind'), sort_order: 0 }),
       })
-      event.currentTarget.reset()
       setPanel(null)
       load()
     } catch (reason) {
@@ -82,7 +81,6 @@ export function ServicesPage() {
           sort_order: 0,
         }),
       })
-      event.currentTarget.reset()
       setPanel(null)
       load()
     } catch (reason) {
@@ -196,7 +194,6 @@ export function MenuAdminPage() {
         token: staffToken(),
         body: JSON.stringify({ name: form.get('name'), is_available: true, sort_order: 0 }),
       })
-      event.currentTarget.reset()
       setPanel(null)
       load()
     } catch (reason) {
@@ -222,7 +219,6 @@ export function MenuAdminPage() {
           sort_order: 0,
         }),
       })
-      event.currentTarget.reset()
       setPanel(null)
       load()
     } catch (reason) {

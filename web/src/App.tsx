@@ -6,6 +6,7 @@ import { PrintPage } from './admin/PrintPage'
 import { RoomsPage } from './admin/RoomsPage'
 import { MenuAdminPage, ServicesPage } from './admin/CatalogPages'
 import { AuditPage, ReportsPage, StaffAdminPage } from './admin/PeoplePages'
+import { AppFooter } from './components/AppFooter'
 import { GuestHome } from './guest/GuestHome'
 import { GuestLayout } from './guest/GuestLayout'
 import { MenuPage } from './guest/MenuPage'
@@ -60,6 +61,7 @@ export default function App() {
           </Route>
         </Route>
       </Routes>
+      <AppFooter />
     </BrowserRouter>
   )
 }

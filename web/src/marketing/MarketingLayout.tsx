@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { LegalBar } from '../components/AppFooter'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,12 @@ const links = [
 
 export function MarketingLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <div className="site">
@@ -54,11 +61,9 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
             <Link to="/#features">Features</Link>
             <Link to="/#how">How It Works</Link>
             <Link to="/contact">Contact</Link>
-            <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/terms">Terms</Link>
           </nav>
-          <p>Powered by GreenPasture Integrated Tech System (GPIT).</p>
         </div>
+        <div className="site-wrap site-legal"><LegalBar /></div>
       </footer>
     </div>
   )

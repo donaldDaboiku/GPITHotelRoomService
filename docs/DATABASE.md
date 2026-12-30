@@ -33,6 +33,7 @@ MySQL. Money is `bigint` minor units (kobo). Rates are basis points from 0 to 10
 | `notifications` | In-app staff notices. Channel is constrained to `in_app` and delivery to `stored` | User |
 | `attachments` | Private fault photos | Request |
 | `audit_logs` | Sensitive staff and admin actions | Hotel when the action is hotel-scoped |
+| `demo_requests` | Demo and contact requests from the public site. `handled_at` is set when a platform administrator deals with one | Platform |
 
 Laravel also creates `cache`, `jobs`, and `personal_access_tokens`.
 

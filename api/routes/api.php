@@ -124,7 +124,14 @@ Route::prefix('v1')->group(function () {
         Route::get('health', [PlatformHotelController::class, 'health']);
         Route::get('hotels', [PlatformHotelController::class, 'index']);
         Route::post('hotels', [PlatformHotelController::class, 'store']);
+        Route::patch('hotels/{hotel}', [PlatformHotelController::class, 'update']);
         Route::patch('hotels/{hotel}/status', [PlatformHotelController::class, 'status']);
+        Route::post('hotels/{hotel}/admins', [PlatformHotelController::class, 'storeAdmin']);
+        Route::post('hotels/{hotel}/admins/{user}/password', [PlatformHotelController::class, 'adminPassword']);
+        Route::patch('hotels/{hotel}/admins/{user}/status', [PlatformHotelController::class, 'adminStatus']);
+        Route::get('activity', [PlatformHotelController::class, 'activity']);
+        Route::post('password', [PlatformHotelController::class, 'password'])->middleware('throttle:5,1');
         Route::get('demo-requests', [DemoRequestController::class, 'index']);
+        Route::patch('demo-requests/{demoRequest}', [DemoRequestController::class, 'update']);
     });
 });

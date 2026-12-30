@@ -82,7 +82,15 @@ php artisan route:cache
 9. Open `https://your-domain.example/api/v1/health`. The response must be `{"data":{"status":"ok","database":"ok"}}`.
 10. Open `https://your-domain.example/staff/login` and confirm the staff sign-in page loads. A refresh on that URL must still show the page, not a 404.
 
-Do not seed the demo hotel on the live database. Create the platform administrator yourself, then create each hotel from the platform screen.
+Create the platform administrator from the `api` folder on the server:
+
+```bash
+php artisan platform:admin you@example.com --name="Your Name"
+```
+
+The command asks for a password of at least 12 characters and hides it as you type. Run it again with the same email to reset a forgotten platform password. Then sign in at `/staff/login` and register each hotel from the platform screen.
+
+Do not seed the demo hotel on the live database. `php artisan db:seed` refuses to run when `APP_ENV=production`.
 
 ## Update from GitHub
 

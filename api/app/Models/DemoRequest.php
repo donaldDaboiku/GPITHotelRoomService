@@ -17,5 +17,11 @@ class DemoRequest extends Model
         'city',
         'message',
         'ip_address',
+        'handled_at',
     ];
+
+    protected function casts(): array
+    {
+        return ['handled_at' => 'datetime'];
+    }
 }

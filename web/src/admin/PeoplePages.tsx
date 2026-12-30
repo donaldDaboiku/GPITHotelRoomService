@@ -38,7 +38,6 @@ export function StaffAdminPage() {
           department_id: department ? Number(department) : null,
         }),
       })
-      event.currentTarget.reset()
       setCreating(false)
       load()
     } catch (reason) {
