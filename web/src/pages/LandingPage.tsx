@@ -35,20 +35,20 @@ const ownerPoints = [
 const hotelTypes = ['Luxury Hotels', 'Boutique Hotels', 'Business Hotels', 'Resorts', 'Guest Houses', 'Serviced Apartments']
 
 const faqs = [
-  { q: 'What is GPIT Hospitality?', a: 'GPIT Hospitality is hotel guest service software from GreenPasture Integrated Tech System. Guests request services from their room, and hotel staff manage those requests in one platform.' },
+  { q: 'What is GPIT Hotel Room Service?', a: 'GPIT Hotel Room Service is hotel guest service software from GreenPasture Integrated Tech System. Guests request services from their room, and hotel staff manage those requests in one platform.' },
   { q: 'How do guests access the platform?', a: 'A guest scans the QR code in the room. The code identifies the hotel and room. Reception check-in and a one-time activation code then authorize the guest for that stay.' },
   { q: 'Do guests need to download an application?', a: 'No. The guest page opens in the phone browser. No guest account and no installed app are required.' },
   { q: 'Can each hotel use its own logo?', a: 'Yes. Each hotel can display its own logo, hotel name, welcome message, and guest information. Custom hotel colour themes are not part of the current product.' },
   { q: 'How are room QR codes associated with rooms?', a: 'When a hotel administrator creates a room, the system issues one active QR code for that room. The code opens that hotel and room only.' },
   { q: 'Can hotel staff manage requests?', a: 'Yes. Authorized hotel staff can view incoming requests, update status, and coordinate the work from the hotel dashboard.' },
-  { q: 'Which types of hotels can use GPIT Hospitality?', a: 'The platform is built for participating hotels of different sizes, including luxury, boutique, business hotels, resorts, guest houses, and serviced apartments.' },
+  { q: 'Which types of hotels can use GPIT Hotel Room Service?', a: 'The platform is built for participating hotels of different sizes, including luxury, boutique, business hotels, resorts, guest houses, and serviced apartments.' },
   { q: 'How can my hotel get started?', a: 'Request a demo. After GPIT registers the hotel, the hotel administrator can add rooms, print QR cards, and reception can check guests in.' },
 ]
 
 export function LandingPage() {
   usePageMeta(
-    'GPIT Hospitality | Smart Hotel Guest Service Management',
-    'Modernise hotel guest services with GPIT Hospitality. Enable QR-based guest requests, housekeeping, food and drinks requests, maintenance reporting and centralised service management.',
+    'GPIT Hotel Room Service | Smart Hotel Guest Service Management',
+    'Modernise hotel guest services with GPIT Hotel Room Service. Enable QR-based guest requests, housekeeping, food and drinks requests, maintenance reporting and centralised service management.',
   )
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export function LandingPage() {
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'GPIT Hospitality',
+        name: 'GPIT Hotel Room Service',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         description: 'Hotel guest service management software with room QR codes and a central hotel dashboard.',
@@ -82,12 +82,12 @@ export function LandingPage() {
       <section className="site-hero">
         <div className="site-wrap site-hero-grid">
           <div>
-            <p className="site-kicker">GPIT Hospitality</p>
+            <p className="site-kicker">GPIT Hotel Room Service</p>
             <h1>Better Guest Experiences. Smarter Hotel Operations.</h1>
-            <p>Transform how your hotel delivers guest services. With GPIT Hospitality, guests can conveniently request food, drinks, housekeeping, toiletries and maintenance assistance directly from their rooms using a simple QR code. Reception check-in and an activation code authorize the stay.</p>
+            <p>Transform how your hotel delivers guest services. With GPIT Hotel Room Service, guests can conveniently request food, drinks, housekeeping, toiletries and maintenance assistance directly from their rooms using a simple QR code. Reception check-in and an activation code authorize the stay.</p>
             <div className="site-actions">
               <Link className="site-cta" to="/demo">Request a Demo</Link>
-              <a className="site-ghost" href="#features">Explore Features</a>
+              <a className="site-ghost site-ghost-light" href="#features">Explore Features</a>
             </div>
             <p className="site-caption">Your Hotel. Your Brand. Powered by GPIT.</p>
           </div>
@@ -114,7 +114,7 @@ export function LandingPage() {
           <ul className="site-list">
             {problems.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <p>GPIT Hospitality gives the hotel one place to receive, track, and update those requests.</p>
+          <p>GPIT Hotel Room Service gives the hotel one place to receive, track, and update those requests.</p>
         </div>
       </section>
 
@@ -179,7 +179,7 @@ export function LandingPage() {
           <div>
             <p className="site-kicker">Your hotel, your brand</p>
             <h2>Your Hotel Identity. Our Technology.</h2>
-            <p>Every hotel is unique. GPIT Hospitality allows each participating hotel to maintain its own guest-facing identity.</p>
+            <p>Every hotel is unique. GPIT Hotel Room Service allows each participating hotel to maintain its own guest-facing identity.</p>
             <p>Display your hotel logo, hotel name, welcome message and guest information on the guest service experience.</p>
             <p>Your guests interact with your hotel brand, while GPIT provides the technology powering the service.</p>
           </div>
@@ -199,7 +199,7 @@ export function LandingPage() {
       <section id="demo" className="site-section site-reveal">
         <div className="site-wrap">
           <p className="site-kicker">Product demonstration</p>
-          <h2>See GPIT Hospitality in Action.</h2>
+          <h2>See GPIT Hotel Room Service in Action.</h2>
           <div className="site-demo-placeholder">
             <p className="site-kicker">Demonstration placeholder</p>
             <p>A recorded demonstration is not available yet. This placeholder stands in for a future walkthrough of QR scanning, the guest service page, request submission, the hotel dashboard, and status updates.</p>
@@ -212,7 +212,7 @@ export function LandingPage() {
         <div className="site-wrap">
           <p className="site-kicker">About GPIT</p>
           <h2>Your Hotel. Your Brand. One Smart Service Platform.</h2>
-          <p>GPIT Hospitality is developed by GreenPasture Integrated Tech System. The product helps hotels organise guest service requests without asking guests to install an app.</p>
+          <p>GPIT Hotel Room Service is developed by GreenPasture Integrated Tech System. The product helps hotels organise guest service requests without asking guests to install an app.</p>
         </div>
       </section>
 
@@ -234,7 +234,7 @@ export function LandingPage() {
       <section className="site-final">
         <div className="site-wrap">
           <h2>Ready to Give Your Guests a Smarter Hotel Experience?</h2>
-          <p>Discover how GPIT Hospitality can help your hotel modernise guest service requests.</p>
+          <p>Discover how GPIT Hotel Room Service can help your hotel modernise guest service requests.</p>
           <div className="site-actions">
             <Link className="site-cta" to="/demo">Request a Demo</Link>
             <Link className="site-ghost site-ghost-light" to="/contact">Contact Us</Link>

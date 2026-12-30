@@ -4,8 +4,8 @@ import { usePageMeta } from '../marketing/usePageMeta'
 
 export function ContactPage() {
   usePageMeta(
-    'Contact | GPIT Hospitality',
-    'Contact GPIT Hospitality about hotel guest service management.',
+    'Contact | GPIT Hotel Room Service',
+    'Contact GPIT Hotel Room Service about hotel guest service management.',
   )
 
   return (

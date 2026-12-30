@@ -2,14 +2,14 @@ import { MarketingLayout } from '../marketing/MarketingLayout'
 import { usePageMeta } from '../marketing/usePageMeta'
 
 export function TermsPage() {
-  usePageMeta('Terms | GPIT Hospitality', 'Terms for using the GPIT Hospitality marketing site and hotel guest service platform.')
+  usePageMeta('Terms | GPIT Hotel Room Service', 'Terms for using the GPIT Hotel Room Service marketing site and hotel guest service platform.')
 
   return (
     <MarketingLayout>
       <article className="site-wrap site-page">
         <p className="site-kicker">Terms</p>
         <h1>Terms</h1>
-        <p>GPIT Hospitality is hotel guest service software from GreenPasture Integrated Tech System.</p>
+        <p>GPIT Hotel Room Service is hotel guest service software from GreenPasture Integrated Tech System.</p>
         <h2>Marketing site</h2>
         <p>The public pages describe the product. A demo request is an enquiry, not a contract and not a promise of a particular commercial result.</p>
         <h2>Hotel use</h2>

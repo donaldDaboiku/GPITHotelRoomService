@@ -18,8 +18,9 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="site-wrap site-nav">
-          <Link className="site-brand" to="/" aria-label="GPIT Hospitality" onClick={() => setOpen(false)}>
-            <img src="/gpit-hospitality.png" alt="GPIT Hospitality" />
+          <Link className="site-brand" to="/" aria-label="GPIT Hotel Room Service" onClick={() => setOpen(false)}>
+            <img src="/gpithotelroomservice/logo-mark.webp" alt="" width={320} height={203} />
+            <span><strong>GPIT</strong> Hotel Room Service</span>
           </Link>
           <button
             className="site-menu"
@@ -45,8 +46,8 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="site-wrap site-footer-grid">
           <div>
-            <strong>GPIT Hospitality</strong>
-            <p>Stay Comfortable. Service at Your Fingertips.</p>
+            <strong>GPIT Hotel Room Service</strong>
+            <p>Smart Hotel Services. Simplified.</p>
           </div>
           <nav aria-label="Footer">
             <Link to="/">Home</Link>

@@ -20,9 +20,10 @@
   border-bottom: 1px solid #e6ebf1;
 }
 .site-nav { position: relative; }
-.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 88px; }
-.site-brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; font-weight: 600; color: var(--site-navy); }
-.site-brand img { width: min(220px, 58vw); height: auto; object-fit: contain; }
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
+.site-brand { display: flex; flex-shrink: 0; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 500; font-size: 0.82rem; line-height: 1.15; white-space: nowrap; color: var(--site-navy); }
+.site-brand img { width: 76px; height: auto; }
+.site-brand strong { display: block; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.02em; }
 .site-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; }
 .site-links a { text-decoration: none; color: var(--site-navy); font-size: 0.95rem; }
 .site img { height: auto; }
@@ -63,6 +64,7 @@
 }
 .site-phone-bar { width: 42px; height: 5px; border-radius: 99px; background: #d5dbe3; margin: 0 auto 0.8rem; }
 .site-phone-hotel, .site-phone span { display: block; font-size: 0.82rem; }
+.site-phone .site-phone-hotel { color: var(--site-navy); font-weight: 600; margin: 0 0 0.2rem; }
 .site-phone span { background: var(--site-grey); border-radius: 10px; padding: 0.45rem 0.55rem; margin-top: 0.4rem; }
 .site-qr {
   width: 72px;
@@ -115,10 +117,14 @@
 }
 @media (max-width: 859px) {
   .site-menu { display: inline-flex; align-items: center; justify-content: center; line-height: 1; min-height: 44px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid #c9d3df; background: white; }
-  .site-links { display: none; position: absolute; left: 1rem; right: 1rem; top: 88px; background: white; border: 1px solid #e6ebf1; border-radius: 16px; padding: 1rem; flex-direction: column; align-items: stretch; }
+  .site-links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: white; border: 1px solid #e6ebf1; border-radius: 16px; padding: 1rem; flex-direction: column; align-items: stretch; }
   .site-links.is-open { display: flex; }
   .site-phone { position: static; width: 100%; margin-top: 1rem; }
   .site-cards, .site-steps, .site-types { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  .site-nav { gap: 0.5rem; }
+  .site-brand img { width: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-reveal { opacity: 1; transform: none; transition: none; }

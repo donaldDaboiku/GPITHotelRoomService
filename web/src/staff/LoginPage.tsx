@@ -11,7 +11,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
-  usePageMeta('Staff sign in | GPIT Hospitality', 'Sign in to the GPIT Hospitality hotel dashboard.')
+  usePageMeta('Staff sign in | GPIT Hotel Room Service', 'Sign in to the GPIT Hotel Room Service hotel dashboard.')
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -34,7 +34,7 @@ export function LoginPage() {
 
   return (
     <main className="guest-wrap page">
-      <img className="brand-logo brand-logo-sm" src="/gpit-hospitality.png" alt="GPIT Hospitality" />
+      <img className="brand-logo" src="/gpithotelroomservice/logo.webp" alt="GPIT Hotel Room Service" width={600} height={587} />
       <p className="eyebrow">GPIT System</p>
       <h1>{t('staffSignIn')}</h1>
       <form className="card" onSubmit={(event) => void submit(event)}>

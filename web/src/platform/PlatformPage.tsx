@@ -35,7 +35,7 @@ type DemoLead = {
 }
 
 export function PlatformPage() {
-  usePageMeta('Platform | GPIT Hospitality', 'GPIT Hospitality platform administration.')
+  usePageMeta('Platform | GPIT Hotel Room Service', 'GPIT Hotel Room Service platform administration.')
   const navigate = useNavigate()
   const [hotels, setHotels] = useState<HotelRow[]>([])
   const [health, setHealth] = useState<Health | null>(null)

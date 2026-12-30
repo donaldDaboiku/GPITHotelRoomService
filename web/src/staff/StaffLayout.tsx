@@ -4,7 +4,7 @@ import { api, setStaffToken, setStaffUser, staffToken, staffUser, type StaffUser
 import { usePageMeta } from '../marketing/usePageMeta'
 
 export function StaffLayout() {
-  usePageMeta('Hotel dashboard | GPIT Hospitality', 'GPIT Hospitality hotel operations dashboard.')
+  usePageMeta('Hotel dashboard | GPIT Hotel Room Service', 'GPIT Hotel Room Service hotel operations dashboard.')
   const navigate = useNavigate()
   const user = staffUser()
   const [notes, setNotes] = useState(0)

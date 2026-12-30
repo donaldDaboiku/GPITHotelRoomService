@@ -2,7 +2,7 @@ import { MarketingLayout } from '../marketing/MarketingLayout'
 import { usePageMeta } from '../marketing/usePageMeta'
 
 export function PrivacyPage() {
-  usePageMeta('Privacy Policy | GPIT Hospitality', 'How GPIT Hospitality handles demo requests and hotel guest service data.')
+  usePageMeta('Privacy Policy | GPIT Hotel Room Service', 'How GPIT Hotel Room Service handles demo requests and hotel guest service data.')
 
   return (
     <MarketingLayout>

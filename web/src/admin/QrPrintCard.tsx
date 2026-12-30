@@ -11,7 +11,7 @@ export function QrPrintCard({
 }) {
   return (
     <article className="print-sheet">
-      <p className="eyebrow">GPIT Guest Services</p>
+      <p className="eyebrow">GPIT Hotel Room Service</p>
       {hotel?.logo_url ? <img className="print-logo" src={hotel.logo_url} alt="" /> : null}
       <h1>{hotel?.name ?? ''}</h1>
       <p className="print-room">Room {roomNumber}</p>

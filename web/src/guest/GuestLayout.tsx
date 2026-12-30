@@ -35,7 +35,7 @@ export function useGuest(): GuestState {
 }
 
 export function GuestLayout() {
-  usePageMeta('Guest services | GPIT Hospitality', 'Hotel guest service page for a checked-in stay.')
+  usePageMeta('Guest services | GPIT Hotel Room Service', 'Hotel guest service page for a checked-in stay.')
   const { hotelCode = '', roomCode = '' } = useParams()
   const [state, setState] = useState<GuestState | null>(null)
   const [place, setPlace] = useState<Place | null>(null)
@@ -132,7 +132,7 @@ export function GuestLayout() {
             ? <img src={branded.hotel.logo_url} alt="" />
             : <span className="mark">G</span>}
           <span>
-            <strong>{branded?.hotel.name ?? 'GPIT Guest Services'}</strong>
+            <strong>{branded?.hotel.name ?? 'GPIT Hotel Room Service'}</strong>
             <span>{branded ? `Room ${branded.room.number}` : t('scanTitle')}</span>
           </span>
         </Link>
