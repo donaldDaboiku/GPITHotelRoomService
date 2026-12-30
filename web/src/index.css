@@ -64,7 +64,7 @@ img { max-width: 100%; display: block; }
 .brand strong { display: block; font-family: var(--serif); font-weight: 560; }
 .brand span, .muted { color: var(--muted); }
 .eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; color: var(--gold); margin: 0 0 0.25rem; }
-.brand-logo { width: min(100%, 420px); margin: 0 auto 1rem; background: white; }
+.brand-logo { width: min(100%, 420px); margin: 0 auto 1rem; background: transparent; }
 .brand-logo-sm { width: min(100%, 320px); }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 560; line-height: 1.15; margin: 0 0 0.35rem; }
