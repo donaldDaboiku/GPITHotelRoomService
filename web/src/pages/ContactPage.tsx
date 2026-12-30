@@ -1,3 +1,4 @@
+import { ContactLinks } from '../marketing/LegalPage'
 import { MarketingLayout } from '../marketing/MarketingLayout'
 import { DemoForm } from '../marketing/DemoForm'
 import { usePageMeta } from '../marketing/usePageMeta'
@@ -13,7 +14,7 @@ export function ContactPage() {
       <section className="site-wrap site-page">
         <p className="site-kicker">Contact</p>
         <h1>Talk to GPIT about your hotel.</h1>
-        <p>Use this form for product questions or a demonstration request. Public phone and email details are not published in this application.</p>
+        <p><ContactLinks />, or use this form for product questions or a demonstration request.</p>
         <DemoForm intent="contact" />
       </section>
     </MarketingLayout>

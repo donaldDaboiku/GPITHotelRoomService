@@ -165,6 +165,10 @@ export function GuestLayout() {
                 />
               </label>
               {activateError ? <p className="notice" role="alert">{activateError}</p> : null}
+              <p className="muted">
+                By continuing, you agree to the <Link to="/guest-terms" target="_blank" rel="noopener">Guest Terms of Use</Link>.
+                See our <Link to="/privacy" target="_blank" rel="noopener">Privacy Policy</Link>.
+              </p>
               <button className="btn btn-primary" type="submit" disabled={activating}>Continue</button>
             </form>
             {place.hotel.contact_phone ? <p className="muted">Reception {place.hotel.contact_phone}</p> : null}

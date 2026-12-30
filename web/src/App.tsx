@@ -14,6 +14,7 @@ import { RequestDetailPage, RequestsPage } from './guest/RequestsPage'
 import { ServicesPage as GuestServicesPage } from './guest/ServicesPage'
 import { ContactPage } from './pages/ContactPage'
 import { DemoPage } from './pages/DemoPage'
+import { GuestTermsPage } from './pages/GuestTermsPage'
 import { LandingPage } from './pages/LandingPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { TermsPage } from './pages/TermsPage'
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/guest-terms" element={<GuestTermsPage />} />
         <Route path="/staff/login" element={<LoginPage />} />
         <Route path="/platform" element={<PlatformPage />} />
         <Route path="/h/:hotelCode/r/:roomCode" element={<GuestLayout />}>

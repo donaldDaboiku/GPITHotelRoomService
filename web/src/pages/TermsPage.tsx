@@ -1,22 +1,98 @@
-import { MarketingLayout } from '../marketing/MarketingLayout'
-import { usePageMeta } from '../marketing/usePageMeta'
+import { Link } from 'react-router-dom'
+import { LegalPage, type LegalSection } from '../marketing/LegalPage'
+
+const sections: LegalSection[] = [
+  ['About these Terms',
+    'These Terms of Service ("Terms") govern the use of GPIT Hotel Room Service (the "Platform"), a guest service management platform developed and operated by GreenPasture Integrated Tech System ("GPIT", "we", "us" or "our").',
+    'They apply to the accommodation business that subscribes to the Platform (the "Hotel" or "you") and to the administrators and staff it authorises.',
+    'The Hotel accepts these Terms when an authorised representative accepts a quotation or order form from GPIT, or when the Hotel signs in to and uses the Platform. The person accepting confirms that they have authority to bind the Hotel. If you do not agree, do not use the Platform.',
+    'If a signed quotation, order form or data processing agreement conflicts with these Terms, that signed document prevails for the subject it covers.'],
+  ['The service',
+    'The Platform lets the Hotel manage its profile, rooms, QR codes, services, menus and staff access; check guests in and out; receive and track guest requests; record payments it has received; and view reports. The features available depend on the Hotel’s package and on what is implemented in the Platform.',
+    'GPIT provides software only. GPIT does not own, operate, manage or represent any hotel. The Hotel is solely responsible for accommodation, food and beverages, housekeeping, maintenance, security and every other service it offers guests.',
+    'The Platform is not an emergency service. The Hotel must give guests another way to reach staff for fire, medical, security and other urgent matters, and must keep a fallback process for times when the Platform is unavailable.'],
+  ['Accounts',
+    'GPIT creates the Hotel’s account and its first administrator. The Hotel must give accurate information and keep it up to date. GPIT may ask for reasonable proof that the Hotel is a legitimate business and may refuse or close an account obtained through false information or impersonation.',
+    'The Hotel is responsible for:',
+    ['Giving each staff member their own account with the right role, and suspending access promptly when someone leaves.',
+      'Keeping passwords and guest activation codes confidential, and signing out on shared devices.',
+      'Placing each QR code in the correct room and replacing any code that has been tampered with.',
+      'Keeping room details, services, menus, prices, service charges and taxes accurate.',
+      'Monitoring and responding to guest requests.',
+      'Protecting any reports or data it downloads from the Platform.',
+      'Telling GPIT promptly about any suspected unauthorised access.',
+      'Complying with the hospitality, employment, health, safety, tax and consumer protection laws that apply to it.']],
+  ['Packages, fees and payment',
+    'Packages are based on the number of active rooms. The package, room limit, price, billing period and any one-time onboarding fee are set out in the quotation or order form GPIT gives the Hotel before payment.',
+    ['Subscriptions are paid in advance, monthly or annually, using the payment details on GPIT’s invoice.',
+      'A payment counts once GPIT has confirmed receipt. GPIT will provide a receipt or written confirmation.',
+      'Applicable taxes, including VAT where chargeable, will be shown on the quotation or invoice.',
+      'GPIT staff will never ask for your full card details, PIN or banking password.',
+      'A subscription continues only when the Hotel pays for the next period. GPIT does not charge the Hotel automatically.'],
+    'GPIT may offer a trial. Its length and conditions will be stated in the quotation. A trial does not become a paid subscription unless the Hotel pays for one.',
+    'If the Hotel needs more rooms than its package allows, it must upgrade or deactivate the extra rooms. An upgrade takes effect as agreed in the quotation. A downgrade takes effect at the next renewal.',
+    'GPIT may change its prices for a future billing period by giving reasonable notice before that period begins.'],
+  ['Late payment and suspension',
+    'If a paid subscription expires without renewal, GPIT will allow a seven-day grace period before suspending the account.',
+    'Suspension ends access for all of the Hotel’s staff and guests, including guests who are currently checked in. Suspension does not by itself delete the Hotel’s data, and access is restored once payment is confirmed.',
+    'GPIT may suspend an account immediately where there is a credible security threat, fraud, unlawful use or a serious breach that needs urgent action.'],
+  ['Cancellation and refunds',
+    'An authorised representative may cancel by contacting GPIT. Unless agreed otherwise, cancellation takes effect at the end of the period already paid for, and unused time is not refunded.',
+    'GPIT will refund duplicate payments, payments taken in error and any amount the law requires it to refund. If GPIT ends the service for reasons other than the Hotel’s breach, GPIT will refund prepaid fees for the unused period.',
+    'Onboarding fees pay for setup work. They are refundable if that work has not started. Once the agreed work is complete they are not refundable, unless GPIT failed to deliver it or the law requires a refund.',
+    'To request a refund, send the Hotel’s name, the payment reference, date, amount and reason. GPIT will reply with a decision within 7 working days and pay approved refunds within 14 working days of approval, normally by the original payment method.'],
+  ['Guest services and guest payments',
+    'The Hotel is responsible for service quality, food safety, allergen information, prices, delivery times, room safety, repairs, guest complaints and guest refunds.',
+    'A request submitted through the Platform is not confirmed until the Hotel accepts it.',
+    'The Platform does not collect money from guests. Guests pay the Hotel directly. Payment and refund entries in the Platform are records made by the Hotel’s staff, and the Hotel is responsible for their accuracy.'],
+  ['Acceptable use',
+    'The Hotel and its users must not:',
+    ['Access, or try to access, another hotel’s account, rooms or guest records.',
+      'Guess, copy or misuse QR codes or activation codes, or create misleading QR codes.',
+      'Bypass access controls, room limits or other restrictions.',
+      'Test the Platform’s security, scan it or overload it without GPIT’s written permission.',
+      'Upload malware or unlawful, harmful or infringing content.',
+      'Copy or reverse engineer the Platform except where the law allows it.',
+      'Collect personal information without a lawful basis, or use the Platform for fraud or harassment.'],
+    'Depending on how serious a breach is, GPIT may give a warning, restrict or suspend access, end the agreement or report the matter to the authorities.'],
+  ['Availability and support',
+    'GPIT will use reasonable skill and care to provide the Platform and keep it available. The Platform may be interrupted by maintenance, hosting or internet failures, security incidents or events outside GPIT’s reasonable control. GPIT will try to give advance notice of planned maintenance.',
+    'GPIT may rely on third-party providers, such as its hosting provider. GPIT will take reasonable steps to resolve problems they cause and remains responsible for its own obligations.'],
+  ['Data protection',
+    'Both parties will comply with the Nigeria Data Protection Act 2023 and other applicable data protection law.',
+    'The Hotel is the data controller for guest and staff information it handles through the Platform. GPIT processes that information on the Hotel’s behalf and on its instructions. The parties will sign a data processing agreement before the Hotel enters real guest information. GPIT is an independent controller for its own customer, billing, security and legal records.',
+    'The Hotel must have a lawful basis for the information it collects, tell guests how that information is used, and avoid collecting sensitive information it does not need.',
+    'GPIT staff will access the Hotel’s data only when needed for support, security, maintenance or legal reasons.'],
+  ['Ownership and confidentiality',
+    'GPIT owns the Platform, its software, design, documentation and branding. The Hotel receives a limited, non-transferable right to use the Platform during its subscription.',
+    'The Hotel owns its name, logo, content and data. It allows GPIT to host and display them only to provide the service, and confirms it has the right to use them.',
+    'Each party will keep the other’s confidential information private and use it only for this agreement. Disclosure is allowed to staff and advisers who need it and are bound to keep it confidential, or where the law requires. This duty continues after the agreement ends.'],
+  ['Disclaimers',
+    'Except as stated in these Terms or required by law, GPIT does not promise that the Platform will be uninterrupted or error-free, that guests will use it, that staff will respond within any target time, or that the Hotel will achieve any particular business result.'],
+  ['Limitation of liability',
+    'To the extent the law allows, GPIT is not liable for indirect or consequential loss, or for loss of profit, revenue or business opportunity.',
+    'GPIT’s total liability arising from the Platform is limited to the fees the Hotel paid or owed GPIT in the 12 months before the event that caused the claim, including any onboarding fee.',
+    'These limits do not apply to fraud, wilful misconduct or any liability that cannot lawfully be limited.'],
+  ['Responsibility for claims',
+    'The Hotel is responsible for claims arising from its services, its staff and the content it uploads, except to the extent GPIT caused them. Subject to the limits above, GPIT is responsible for claims caused by its own breach of these Terms or of the law.'],
+  ['Ending the agreement',
+    'Either party may end the agreement if the other commits a serious breach and does not fix it within a reasonable time after written notice. GPIT may also end it for fraud, unlawful use, unauthorised access attempts, non-payment after the grace period, or where the law requires.'],
+  ['Data after the agreement ends',
+    'Hotel administrators can download request reports while their account is active. Within 30 days after the agreement ends, the Hotel may ask GPIT for an export of its data.',
+    'After that period GPIT will delete or anonymise the Hotel’s data, unless the law requires GPIT to keep it or it is needed for a legal claim. Copies in backups are removed as those backups expire.'],
+  ['Changes to these Terms',
+    'GPIT may update these Terms. GPIT will give the Hotel reasonable advance notice of material changes. If the Hotel does not accept a change, it may cancel before the change takes effect.'],
+  ['Governing law and disputes',
+    'These Terms are governed by the laws of the Federal Republic of Nigeria. The parties will first try in good faith to settle any dispute. If that fails, either party may go to a Nigerian court with jurisdiction. Nothing here limits anyone’s right to complain to a regulator.'],
+]
 
 export function TermsPage() {
-  usePageMeta('Terms of Use | GPIT Hotel Room Service', 'Terms for using the GPIT Hotel Room Service marketing site and hotel guest service platform.')
-
   return (
-    <MarketingLayout>
-      <article className="site-wrap site-page">
-        <p className="site-kicker">Terms of Use</p>
-        <h1>Terms of Use</h1>
-        <p>GPIT Hotel Room Service is hotel guest service software from GreenPasture Integrated Tech System.</p>
-        <h2>Marketing site</h2>
-        <p>The public pages describe the product. A demo request is an enquiry, not a contract and not a promise of a particular commercial result.</p>
-        <h2>Hotel use</h2>
-        <p>Hotel staff accounts are issued for a participating hotel. Guests use a room QR to identify the room. Service access requires reception check-in and a valid activation code. Checkout ends that guest session.</p>
-        <h2>Acceptable use</h2>
-        <p>Do not attempt to access another hotel’s data, guess activation codes, or interfere with the service.</p>
-      </article>
-    </MarketingLayout>
+    <LegalPage
+      title="Terms of Service"
+      description="Terms of Service for hotels using GPIT Hotel Room Service."
+      intro={<p>These terms are for hotels. If you are staying at a hotel, please read the <Link to="/guest-terms">Guest Terms of Use</Link>. Our <Link to="/privacy">Privacy Policy</Link> explains how personal information is handled.</p>}
+      sections={sections}
+    />
   )
 }

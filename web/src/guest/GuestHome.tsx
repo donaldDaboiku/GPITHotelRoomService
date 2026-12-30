@@ -39,6 +39,9 @@ export function GuestHome() {
           </Link>
         ))}
       </div>
+      <p className="muted">
+        In an emergency, contact hotel staff directly{place.hotel.contact_phone ? <> on <a href={`tel:${place.hotel.contact_phone}`}>{place.hotel.contact_phone}</a></> : null} or call your local emergency number.
+      </p>
       {hoursOpen ? (
         <Modal title={t('hours')} onClose={() => setHoursOpen(false)}>
           <p className="muted">{t('hoursNote')}</p>

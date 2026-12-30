@@ -13,7 +13,13 @@ it('shows the current year and legal links inside the app', () => {
   render(<MemoryRouter initialEntries={['/h/aurora/r/abc']}><AppFooter /></MemoryRouter>)
   expect(screen.getByText(/© 2031 GreenPasture/)).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy')
-  expect(screen.getByRole('link', { name: 'Terms of Use' }).getAttribute('href')).toBe('/terms')
+  expect(screen.getByRole('link', { name: 'Guest Terms' }).getAttribute('href')).toBe('/guest-terms')
+  expect(screen.queryByRole('link', { name: 'Terms of Service' })).toBeNull()
+})
+
+it('links staff to the hotel terms', () => {
+  render(<MemoryRouter initialEntries={['/staff']}><AppFooter /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: 'Terms of Service' }).getAttribute('href')).toBe('/terms')
 })
 
 it('stays out of marketing pages, which have their own footer', () => {
